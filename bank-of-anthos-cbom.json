@@ -1,174 +1,23 @@
 {
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.6",
-  "serialNumber": "urn:uuid:18e1e881-7e8f-54ac-99d1-d41fe4c1c098",
-  "version": 1,
-  "metadata": {
-    "timestamp": "2026-12-04T13:58:34Z",
-    "lifecycles": [
-      {
-        "phase": "pre-build"
-      }
-    ],
-    "tools": {
-      "components": [
-        {
-          "type": "application",
-          "bom-ref": "tool:pqc-toolkit",
-          "name": "pqc-toolkit",
-          "version": "ruleset-e1466075f3bf",
-          "description": "Deterministic PQC discovery: Semgrep rules, stdlib infra/key scanner, normaliser, CBOM builder",
-          "properties": [
-            {
-              "name": "pqc:rule_files",
-              "value": "java-crypto-jca.yaml"
-            },
-            {
-              "name": "pqc:rule_files",
-              "value": "java-jwt-spring.yaml"
-            },
-            {
-              "name": "pqc:rule_files",
-              "value": "k8s-infra-tls.yaml"
-            },
-            {
-              "name": "pqc:rule_files",
-              "value": "python-crypto.yaml"
-            },
-            {
-              "name": "pqc:rule_files",
-              "value": "ts-node-crypto.yaml"
-            },
-            {
-              "name": "pqc:scripts",
-              "value": "build_cbom.py"
-            },
-            {
-              "name": "pqc:scripts",
-              "value": "normalize_findings.py"
-            },
-            {
-              "name": "pqc:scripts",
-              "value": "scan_infra_crypto.py"
-            }
-          ]
-        },
-        {
-          "type": "application",
-          "bom-ref": "tool:semgrep",
-          "group": "semgrep",
-          "name": "semgrep",
-          "version": "1.136.0"
-        },
-        {
-          "type": "application",
-          "bom-ref": "tool:openssl",
-          "name": "openssl",
-          "version": "LibreSSL 3.3.6 (macOS system; not OpenSSL 3)",
-          "description": "Key metadata only (-text_pub / -pubout); private components never printed"
-        }
-      ]
-    },
-    "component": {
-      "type": "application",
-      "bom-ref": "app:bank-of-anthos",
-      "name": "bank-of-anthos",
-      "version": "db35fea9fd090150e2398106aadb475576f80d94",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos.git"
-        }
-      ],
-      "properties": [
-        {
-          "name": "pqc:branch",
-          "value": "main"
-        },
-        {
-          "name": "pqc:commit_sha",
-          "value": "db35fea9fd090150e2398106aadb475576f80d94"
-        },
-        {
-          "name": "pqc:stacks",
-          "value": "java"
-        },
-        {
-          "name": "pqc:stacks",
-          "value": "javascript"
-        },
-        {
-          "name": "pqc:stacks",
-          "value": "kubernetes"
-        },
-        {
-          "name": "pqc:stacks",
-          "value": "python"
-        },
-        {
-          "name": "pqc:stacks",
-          "value": "terraform"
-        }
-      ]
-    },
-    "properties": [
-      {
-        "name": "pqc:commit_sha",
-        "value": "db35fea9fd090150e2398106aadb475576f80d94"
-      },
-      {
-        "name": "pqc:discovery_findings",
-        "value": "114"
-      },
-      {
-        "name": "pqc:discovery_findings_mapped",
-        "value": "100"
-      },
-      {
-        "name": "pqc:excluded:JWT decoded without signature verification: no primitive exercised",
-        "value": "1"
-      },
-      {
-        "name": "pqc:excluded:scope documentation",
-        "value": "5"
-      },
-      {
-        "name": "pqc:excluded:scope test_or_example",
-        "value": "5"
-      },
-      {
-        "name": "pqc:excluded:static credential, not a cryptographic asset",
-        "value": "3"
-      },
-      {
-        "name": "pqc:included_scopes",
-        "value": "production,deployment_overlay"
-      },
-      {
-        "name": "pqc:ruleset_sha256",
-        "value": "e1466075f3bfec7948619e976389d8602439958c4f1d149f5d6997ab62fc8a4c"
-      },
-      {
-        "name": "pqc:wiring",
-        "value": "envFrom configMapRef / secretRef wiring read from 189 YAML files at db35fea9fd09"
-      }
-    ]
-  },
   "components": [
     {
-      "type": "application",
-      "bom-ref": "app:balancereader",
-      "name": "balancereader",
+      "bom-ref": "app:bank-of-anthos:balancereader",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/ledger/balancereader/pom.xml",
-            "additionalContext": "maven module"
+            "additionalContext": "maven module",
+            "location": "bank-of-anthos:src/ledger/balancereader/pom.xml"
           }
         ]
       },
+      "name": "balancereader",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:balancereader"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -182,24 +31,32 @@
           "value": "src/ledger/balancereader"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "java"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:contacts",
-      "name": "contacts",
+      "bom-ref": "app:bank-of-anthos:contacts",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/accounts/contacts/pyproject.toml",
-            "additionalContext": "uv module"
+            "additionalContext": "uv module",
+            "location": "bank-of-anthos:src/accounts/contacts/pyproject.toml"
           }
         ]
       },
+      "name": "contacts",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:contacts"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -213,24 +70,32 @@
           "value": "src/accounts/contacts"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "python"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:frontend",
-      "name": "frontend",
+      "bom-ref": "app:bank-of-anthos:frontend",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/frontend/pyproject.toml",
-            "additionalContext": "uv module"
+            "additionalContext": "uv module",
+            "location": "bank-of-anthos:src/frontend/pyproject.toml"
           }
         ]
       },
+      "name": "frontend",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:frontend"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -244,24 +109,32 @@
           "value": "src/frontend"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "python"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:ledgermonolith",
-      "name": "ledgermonolith",
+      "bom-ref": "app:bank-of-anthos:ledgermonolith",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/ledgermonolith/pom.xml",
-            "additionalContext": "maven module"
+            "additionalContext": "maven module",
+            "location": "bank-of-anthos:src/ledgermonolith/pom.xml"
           }
         ]
       },
+      "name": "ledgermonolith",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:ledgermonolith"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -275,24 +148,32 @@
           "value": "src/ledgermonolith"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "java"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:ledgerwriter",
-      "name": "ledgerwriter",
+      "bom-ref": "app:bank-of-anthos:ledgerwriter",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/ledger/ledgerwriter/pom.xml",
-            "additionalContext": "maven module"
+            "additionalContext": "maven module",
+            "location": "bank-of-anthos:src/ledger/ledgerwriter/pom.xml"
           }
         ]
       },
+      "name": "ledgerwriter",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:ledgerwriter"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -306,24 +187,32 @@
           "value": "src/ledger/ledgerwriter"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "java"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:transactionhistory",
-      "name": "transactionhistory",
+      "bom-ref": "app:bank-of-anthos:transactionhistory",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/ledger/transactionhistory/pom.xml",
-            "additionalContext": "maven module"
+            "additionalContext": "maven module",
+            "location": "bank-of-anthos:src/ledger/transactionhistory/pom.xml"
           }
         ]
       },
+      "name": "transactionhistory",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:transactionhistory"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -337,24 +226,32 @@
           "value": "src/ledger/transactionhistory"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "java"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "application",
-      "bom-ref": "app:userservice",
-      "name": "userservice",
+      "bom-ref": "app:bank-of-anthos:userservice",
       "evidence": {
         "occurrences": [
           {
-            "location": "src/accounts/userservice/pyproject.toml",
-            "additionalContext": "uv module"
+            "additionalContext": "uv module",
+            "location": "bank-of-anthos:src/accounts/userservice/pyproject.toml"
           }
         ]
       },
+      "name": "userservice",
       "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#app:bank-of-anthos:userservice"
+        },
         {
           "name": "pqc:deployable",
           "value": "true"
@@ -368,63 +265,69 @@
           "value": "src/accounts/userservice"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:stack",
           "value": "python"
         }
-      ]
+      ],
+      "type": "application"
     },
     {
-      "type": "container",
       "bom-ref": "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-      "name": "eclipse-temurin",
-      "version": "17.0.4.1_1-jre-alpine",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine [PQC-260c28fb]",
+            "line": 184,
+            "location": "bank-of-anthos:src/ledger/balancereader/pom.xml"
+          },
+          {
+            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine [PQC-eb3a26c2]",
+            "line": 174,
+            "location": "bank-of-anthos:src/ledger/ledgerwriter/pom.xml"
+          },
+          {
+            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine [PQC-e7a3a271]",
+            "line": 184,
+            "location": "bank-of-anthos:src/ledger/transactionhistory/pom.xml"
+          },
+          {
+            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine [PQC-a01958b6]",
+            "line": 158,
+            "location": "bank-of-anthos:src/ledgermonolith/pom.xml"
+          }
+        ]
+      },
       "hashes": [
         {
           "alg": "SHA-256",
           "content": "e1506ba20f0cb2af6f23e24c7f8855b417f0b085708acd9b85344a884ba77767"
         }
       ],
-      "purl": "pkg:oci/eclipse-temurin@sha256%3Ae1506ba20f0cb2af6f23e24c7f8855b417f0b085708acd9b85344a884ba77767?repository_url=docker.io/library/eclipse-temurin&tag=17.0.4.1_1-jre-alpine",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "src/ledger/balancereader/pom.xml",
-            "line": 184,
-            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine"
-          },
-          {
-            "location": "src/ledger/ledgerwriter/pom.xml",
-            "line": 174,
-            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine"
-          },
-          {
-            "location": "src/ledger/transactionhistory/pom.xml",
-            "line": 184,
-            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine"
-          },
-          {
-            "location": "src/ledgermonolith/pom.xml",
-            "line": 158,
-            "additionalContext": "base image eclipse-temurin:17.0.4.1_1-jre-alpine"
-          }
-        ]
-      },
+      "name": "eclipse-temurin",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-5e5f16e4"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#container:eclipse-temurin:17.0.4.1_1-jre-alpine"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-9ebcc32a"
+          "value": "PQC-260c28fb"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-adadbe18"
+          "value": "PQC-a01958b6"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-cceb27b9"
+          "value": "PQC-e7a3a271"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-eb3a26c2"
         },
         {
           "name": "pqc:note",
@@ -435,61 +338,69 @@
           "value": "production"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:scope",
           "value": "production"
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/balancereader"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgermonolith"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgerwriter"
+          "value": "bank-of-anthos/ledgerwriter"
         },
         {
           "name": "pqc:used_by",
-          "value": "transactionhistory"
+          "value": "bank-of-anthos/transactionhistory"
         }
-      ]
+      ],
+      "purl": "pkg:oci/eclipse-temurin@sha256%3Ae1506ba20f0cb2af6f23e24c7f8855b417f0b085708acd9b85344a884ba77767?repository_url=docker.io/library/eclipse-temurin&tag=17.0.4.1_1-jre-alpine",
+      "type": "container",
+      "version": "17.0.4.1_1-jre-alpine"
     },
     {
-      "type": "container",
       "bom-ref": "container:postgres:16.15-alpine",
-      "name": "postgres",
-      "version": "16.15-alpine",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "base image postgres:16.15-alpine [PQC-caa57202]",
+            "line": 15,
+            "location": "bank-of-anthos:src/accounts/accounts-db/Dockerfile"
+          },
+          {
+            "additionalContext": "base image postgres:16.15-alpine [PQC-b4de19e4]",
+            "line": 15,
+            "location": "bank-of-anthos:src/ledger/ledger-db/Dockerfile"
+          }
+        ]
+      },
       "hashes": [
         {
           "alg": "SHA-256",
           "content": "cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685"
         }
       ],
-      "purl": "pkg:oci/postgres@sha256%3Acf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685?repository_url=docker.io/library/postgres&tag=16.15-alpine",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "src/accounts/accounts-db/Dockerfile",
-            "line": 15,
-            "additionalContext": "base image postgres:16.15-alpine"
-          },
-          {
-            "location": "src/ledger/ledger-db/Dockerfile",
-            "line": 15,
-            "additionalContext": "base image postgres:16.15-alpine"
-          }
-        ]
-      },
+      "name": "postgres",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-75363e69"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#container:postgres:16.15-alpine"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-a86f9749"
+          "value": "PQC-b4de19e4"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-caa57202"
         },
         {
           "name": "pqc:note",
@@ -500,63 +411,75 @@
           "value": "production"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:scope",
           "value": "production"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos"
         }
-      ]
+      ],
+      "purl": "pkg:oci/postgres@sha256%3Acf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685?repository_url=docker.io/library/postgres&tag=16.15-alpine",
+      "type": "container",
+      "version": "16.15-alpine"
     },
     {
-      "type": "container",
       "bom-ref": "container:python:3.14.7-slim",
-      "name": "python",
-      "version": "3.14.7-slim",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "base image python:3.14.7-slim [PQC-d0b4a294]",
+            "line": 16,
+            "location": "bank-of-anthos:src/accounts/contacts/Dockerfile"
+          },
+          {
+            "additionalContext": "base image python:3.14.7-slim [PQC-8c6b2462]",
+            "line": 16,
+            "location": "bank-of-anthos:src/accounts/userservice/Dockerfile"
+          },
+          {
+            "additionalContext": "base image python:3.14.7-slim [PQC-3390d7af]",
+            "line": 16,
+            "location": "bank-of-anthos:src/frontend/Dockerfile"
+          },
+          {
+            "additionalContext": "base image python:3.14.7-slim [PQC-7781c5eb]",
+            "line": 16,
+            "location": "bank-of-anthos:src/loadgenerator/Dockerfile"
+          }
+        ]
+      },
       "hashes": [
         {
           "alg": "SHA-256",
           "content": "cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6"
         }
       ],
-      "purl": "pkg:oci/python@sha256%3Acad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6?repository_url=docker.io/library/python&tag=3.14.7-slim",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "src/accounts/contacts/Dockerfile",
-            "line": 16,
-            "additionalContext": "base image python:3.14.7-slim"
-          },
-          {
-            "location": "src/accounts/userservice/Dockerfile",
-            "line": 16,
-            "additionalContext": "base image python:3.14.7-slim"
-          },
-          {
-            "location": "src/frontend/Dockerfile",
-            "line": 16,
-            "additionalContext": "base image python:3.14.7-slim"
-          },
-          {
-            "location": "src/loadgenerator/Dockerfile",
-            "line": 16,
-            "additionalContext": "base image python:3.14.7-slim"
-          }
-        ]
-      },
+      "name": "python",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-115b9bbe"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#container:python:3.14.7-slim"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-3f521335"
+          "value": "PQC-3390d7af"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-a02ddbd0"
+          "value": "PQC-7781c5eb"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-cc5557dc"
+          "value": "PQC-8c6b2462"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-d0b4a294"
         },
         {
           "name": "pqc:note",
@@ -567,66 +490,84 @@
           "value": "production"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:scope",
           "value": "production"
         },
         {
           "name": "pqc:used_by",
-          "value": "contacts"
+          "value": "bank-of-anthos/contacts"
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
         },
         {
           "name": "pqc:used_by",
-          "value": "loadgenerator"
+          "value": "bank-of-anthos/loadgenerator"
         },
         {
           "name": "pqc:used_by",
-          "value": "userservice"
+          "value": "bank-of-anthos/userservice"
         }
-      ]
+      ],
+      "purl": "pkg:oci/python@sha256%3Acad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6?repository_url=docker.io/library/python&tag=3.14.7-slim",
+      "type": "container",
+      "version": "3.14.7-slim"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:algorithm:bcrypt",
-      "name": "bcrypt",
+      "bom-ref": "crypto:algorithm:bcrypt:kdf:-:keyderive",
       "cryptoProperties": {
-        "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "kdf",
           "cryptoFunctions": [
             "keyderive"
-          ]
-        }
+          ],
+          "primitive": "kdf"
+        },
+        "assetType": "algorithm"
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "src/accounts/userservice/userservice.py",
+            "additionalContext": "bcrypt 5.0.0: password-hashing with bcrypt [PQC-28846589]",
             "line": 99,
-            "additionalContext": "bcrypt 5.0.0: password-hashing with bcrypt"
+            "location": "bank-of-anthos:src/accounts/userservice/userservice.py"
           },
           {
-            "location": "src/accounts/userservice/userservice.py",
+            "additionalContext": "bcrypt 5.0.0: password-hashing with bcrypt [PQC-c53258ad]",
             "line": 187,
-            "additionalContext": "bcrypt 5.0.0: password-hashing with bcrypt"
+            "location": "bank-of-anthos:src/accounts/userservice/userservice.py"
           }
         ]
       },
+      "name": "bcrypt",
       "properties": [
         {
           "name": "pqc:algorithm_family",
           "value": "bcrypt"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-3b02a046"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:algorithm:bcrypt:kdf:-:keyderive"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-4dbe06f7"
+          "value": "PQC-28846589"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-c53258ad"
         },
         {
           "name": "pqc:library",
@@ -639,6 +580,10 @@
         {
           "name": "pqc:quantum_vulnerable",
           "value": "false"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -654,40 +599,44 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "userservice"
+          "value": "bank-of-anthos/userservice"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:algorithm:rs256:sign",
-      "name": "RS256",
+      "bom-ref": "crypto:algorithm:rs256:signature:4096:sign",
       "cryptoProperties": {
-        "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "4096",
-          "padding": "pkcs1v15",
           "cryptoFunctions": [
             "sign"
           ],
-          "nistQuantumSecurityLevel": 0
+          "nistQuantumSecurityLevel": 0,
+          "padding": "pkcs1v15",
+          "parameterSetIdentifier": "4096",
+          "primitive": "signature"
         },
+        "assetType": "algorithm",
         "oid": "1.2.840.113549.1.1.11"
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "src/accounts/userservice/userservice.py",
+            "additionalContext": "PyJWT 2.14.0: jwt-signing with RS256 [PQC-d93e46e7]",
             "line": 200,
-            "additionalContext": "PyJWT 2.14.0: jwt-signing with RS256"
+            "location": "bank-of-anthos:src/accounts/userservice/userservice.py"
           }
         ]
       },
+      "name": "RS256",
       "properties": [
         {
           "name": "pqc:algorithm_family",
@@ -698,8 +647,20 @@
           "value": "sha256WithRSAEncryption (RSASSA-PKCS1-v1_5 with SHA-256)"
         },
         {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:algorithm:rs256:signature:4096:sign"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
+        },
+        {
           "name": "pqc:finding_id",
-          "value": "PQC-e0f3d8c6"
+          "value": "PQC-d93e46e7"
         },
         {
           "name": "pqc:library",
@@ -718,6 +679,10 @@
           "value": "true"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:risk_category",
           "value": "AUTH_SIGNING_INTEGRITY"
         },
@@ -731,70 +696,74 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "userservice"
+          "value": "bank-of-anthos/userservice"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:algorithm:rs256:verify",
-      "name": "RS256",
+      "bom-ref": "crypto:algorithm:rs256:signature:4096:verify",
       "cryptoProperties": {
-        "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "signature",
-          "parameterSetIdentifier": "4096",
-          "padding": "pkcs1v15",
           "cryptoFunctions": [
             "verify"
           ],
-          "nistQuantumSecurityLevel": 0
+          "nistQuantumSecurityLevel": 0,
+          "padding": "pkcs1v15",
+          "parameterSetIdentifier": "4096",
+          "primitive": "signature"
         },
+        "assetType": "algorithm",
         "oid": "1.2.840.113549.1.1.11"
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "src/accounts/contacts/contacts.py",
+            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256 [PQC-b41e783c]",
             "line": 77,
-            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256"
+            "location": "bank-of-anthos:src/accounts/contacts/contacts.py"
           },
           {
-            "location": "src/accounts/contacts/contacts.py",
+            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256 [PQC-46aa97b5]",
             "line": 112,
-            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256"
+            "location": "bank-of-anthos:src/accounts/contacts/contacts.py"
           },
           {
-            "location": "src/frontend/frontend.py",
+            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256 [PQC-cea98956]",
             "line": 629,
-            "additionalContext": "PyJWT 2.14.0: jwt-verification with RS256"
+            "location": "bank-of-anthos:src/frontend/frontend.py"
           },
           {
-            "location": "src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java",
+            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-verification with RSA256 [PQC-ec42ef61]",
             "line": 61,
-            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-signing-or-verification with RSA256 (role: verifier)"
+            "location": "bank-of-anthos:src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/JWTVerifierGenerator.java",
+            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-verification with RSA256 [PQC-ca2ef1dd]",
             "line": 61,
-            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-signing-or-verification with RSA256 (role: verifier)"
+            "location": "bank-of-anthos:src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java",
+            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-verification with RSA256 [PQC-3a65334e]",
             "line": 60,
-            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-signing-or-verification with RSA256 (role: verifier)"
+            "location": "bank-of-anthos:src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledgermonolith/src/main/java/anthos/samples/bankofanthos/ledgermonolith/JWTVerifierGenerator.java",
+            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-verification with RSA256 [PQC-2615344e]",
             "line": 61,
-            "additionalContext": "com.auth0:java-jwt 4.6.1: jwt-signing-or-verification with RSA256 (role: verifier)"
+            "location": "bank-of-anthos:src/ledgermonolith/src/main/java/anthos/samples/bankofanthos/ledgermonolith/JWTVerifierGenerator.java"
           }
         ]
       },
+      "name": "RS256",
       "properties": [
         {
           "name": "pqc:algorithm_family",
@@ -805,32 +774,44 @@
           "value": "sha256WithRSAEncryption (RSASSA-PKCS1-v1_5 with SHA-256)"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-49cddbec"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:algorithm:rs256:signature:4096:verify"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-b9eb3fd9"
+          "value": "PQC-2615344e"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-bec676d6"
+          "value": "PQC-3a65334e"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-e78af6b4"
+          "value": "PQC-46aa97b5"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-f20c107f"
+          "value": "PQC-b41e783c"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-fbbec8fa"
+          "value": "PQC-ca2ef1dd"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-fdb018d3"
+          "value": "PQC-cea98956"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-ec42ef61"
         },
         {
           "name": "pqc:library",
@@ -853,6 +834,10 @@
           "value": "true"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:risk_category",
           "value": "AUTH_SIGNING_INTEGRITY"
         },
@@ -866,59 +851,63 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/balancereader"
         },
         {
           "name": "pqc:used_by",
-          "value": "contacts"
+          "value": "bank-of-anthos/contacts"
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgermonolith"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgerwriter"
+          "value": "bank-of-anthos/ledgerwriter"
         },
         {
           "name": "pqc:used_by",
-          "value": "transactionhistory"
+          "value": "bank-of-anthos/transactionhistory"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:algorithm:rsa-2048",
-      "name": "RSA-2048",
+      "bom-ref": "crypto:algorithm:rsa:signature:2048:keygen",
       "cryptoProperties": {
-        "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "pke",
-          "parameterSetIdentifier": "2048",
           "cryptoFunctions": [
             "keygen"
           ],
-          "nistQuantumSecurityLevel": 0
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
         },
+        "assetType": "algorithm",
         "oid": "1.2.840.113549.1.1.1"
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/tls-ip-selfsigned/setup.sh",
+            "additionalContext": "openssl genrsa generates an RSA-2048 key [PQC-8850ed88]",
             "line": 25,
-            "additionalContext": "openssl genrsa generates an RSA-2048 key"
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/setup.sh"
           }
         ]
       },
+      "name": "RSA-2048",
       "properties": [
         {
           "name": "pqc:algorithm_family",
@@ -929,8 +918,20 @@
           "value": "rsaEncryption"
         },
         {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:algorithm:rsa:signature:2048:keygen"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
           "name": "pqc:finding_id",
-          "value": "PQC-47e17076"
+          "value": "PQC-8850ed88"
         },
         {
           "name": "pqc:library",
@@ -941,8 +942,16 @@
           "value": "deployment_overlay"
         },
         {
+          "name": "pqc:primitive_detail",
+          "value": "signature: it signs a certificate generated beside it"
+        },
+        {
           "name": "pqc:quantum_vulnerable",
           "value": "true"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -957,51 +966,59 @@
           "value": "medium"
         },
         {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:algorithm:rsa-4096",
-      "name": "RSA-4096",
+      "bom-ref": "crypto:algorithm:rsa:signature:4096:other",
       "cryptoProperties": {
-        "assetType": "algorithm",
         "algorithmProperties": {
-          "primitive": "pke",
-          "parameterSetIdentifier": "4096",
           "cryptoFunctions": [
             "other"
           ],
-          "nistQuantumSecurityLevel": 0
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "4096",
+          "primitive": "signature"
         },
+        "assetType": "algorithm",
         "oid": "1.2.840.113549.1.1.1"
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java",
+            "additionalContext": "RSA key factory / loader (JDK JCA/JCE) [PQC-7a0cf47b]",
             "line": 56,
-            "additionalContext": "RSA key factory / loader (JDK JCA/JCE)"
+            "location": "bank-of-anthos:src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/JWTVerifierGenerator.java",
+            "additionalContext": "RSA key factory / loader (JDK JCA/JCE) [PQC-d220e7d4]",
             "line": 56,
-            "additionalContext": "RSA key factory / loader (JDK JCA/JCE)"
+            "location": "bank-of-anthos:src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java",
+            "additionalContext": "RSA key factory / loader (JDK JCA/JCE) [PQC-1425c532]",
             "line": 55,
-            "additionalContext": "RSA key factory / loader (JDK JCA/JCE)"
+            "location": "bank-of-anthos:src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java"
           },
           {
-            "location": "src/ledgermonolith/src/main/java/anthos/samples/bankofanthos/ledgermonolith/JWTVerifierGenerator.java",
+            "additionalContext": "RSA key factory / loader (JDK JCA/JCE) [PQC-ded360f1]",
             "line": 56,
-            "additionalContext": "RSA key factory / loader (JDK JCA/JCE)"
+            "location": "bank-of-anthos:src/ledgermonolith/src/main/java/anthos/samples/bankofanthos/ledgermonolith/JWTVerifierGenerator.java"
           }
         ]
       },
+      "name": "RSA-4096",
       "properties": [
         {
           "name": "pqc:algorithm_family",
@@ -1012,20 +1029,32 @@
           "value": "rsaEncryption"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-194921db"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:algorithm:rsa:signature:4096:other"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-5a7ff995"
+          "value": "PQC-1425c532"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-d08d1e27"
+          "value": "PQC-7a0cf47b"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-e5881490"
+          "value": "PQC-d220e7d4"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-ded360f1"
         },
         {
           "name": "pqc:function_detail",
@@ -1040,8 +1069,16 @@
           "value": "production"
         },
         {
+          "name": "pqc:primitive_detail",
+          "value": "signature: it is the algorithm of a JWT signing key"
+        },
+        {
           "name": "pqc:quantum_vulnerable",
           "value": "true"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1057,30 +1094,33 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/balancereader"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgermonolith"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgerwriter"
+          "value": "bank-of-anthos/ledgerwriter"
         },
         {
           "name": "pqc:used_by",
-          "value": "transactionhistory"
+          "value": "bank-of-anthos/transactionhistory"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:certificate:bank-of-anthos-cert",
-      "name": "bank-of-anthos-cert",
+      "bom-ref": "crypto:certificate:bank-of-anthos-cert@bank-of-anthos",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
@@ -1090,25 +1130,38 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "src/frontend/k8s/overlays/production/frontend-ingress.yaml",
+            "additionalContext": "Ingress serves the managed certificate [PQC-007f1471]",
             "line": 20,
-            "additionalContext": "Ingress serves the managed certificate"
+            "location": "bank-of-anthos:src/frontend/k8s/overlays/production/frontend-ingress.yaml"
           },
           {
-            "location": "src/frontend/k8s/overlays/production/managed-certificate.yaml",
+            "additionalContext": "GKE ManagedCertificate (Google-managed key and issuance) [PQC-6bb675a3]",
             "line": 15,
-            "additionalContext": "GKE ManagedCertificate (Google-managed key and issuance)"
+            "location": "bank-of-anthos:src/frontend/k8s/overlays/production/managed-certificate.yaml"
           }
         ]
       },
+      "name": "bank-of-anthos-cert",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-cb4a2f16"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-e5b8c521"
+          "value": "PQC-007f1471"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-6bb675a3"
         },
         {
           "name": "pqc:issuance",
@@ -1129,6 +1182,10 @@
         {
           "name": "pqc:quantum_vulnerable",
           "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1144,18 +1201,21 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:certificate:bank-ssl-certificate",
-      "name": "bank-ssl-certificate",
+      "bom-ref": "crypto:certificate:bank-ssl-certificate@bank-of-anthos",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
@@ -1165,25 +1225,38 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/tls-domain-managedcerts/managed-certificates.yaml",
+            "additionalContext": "GKE ManagedCertificate (Google-managed key and issuance) [PQC-6c839fbe]",
             "line": 16,
-            "additionalContext": "GKE ManagedCertificate (Google-managed key and issuance)"
+            "location": "bank-of-anthos:extras/tls-domain-managedcerts/managed-certificates.yaml"
           },
           {
-            "location": "extras/tls-domain-managedcerts/managed-certificates.yaml",
+            "additionalContext": "Ingress serves the managed certificate [PQC-e2190ef9]",
             "line": 42,
-            "additionalContext": "Ingress serves the managed certificate"
+            "location": "bank-of-anthos:extras/tls-domain-managedcerts/managed-certificates.yaml"
           }
         ]
       },
+      "name": "bank-ssl-certificate",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-9aa2537f"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:certificate:bank-ssl-certificate@bank-of-anthos"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-fd269e0b"
+          "value": "PQC-6c839fbe"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-e2190ef9"
         },
         {
           "name": "pqc:issuance",
@@ -1206,6 +1279,10 @@
           "value": "conditional"
         },
         {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
         },
@@ -1218,53 +1295,77 @@
           "value": "medium"
         },
         {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:certificate:frontend-tls",
-      "name": "frontend-tls",
+      "bom-ref": "crypto:certificate:frontend-tls@bank-of-anthos",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "certificateFormat": "X.509",
-          "signatureAlgorithmRef": "crypto:algorithm:rsa-2048"
+          "signatureAlgorithmRef": "crypto:algorithm:rsa:signature:2048:keygen"
         }
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/tls-ip-selfsigned/frontend-ingress.yaml",
+            "additionalContext": "Ingress TLS from Kubernetes Secret [PQC-99a38441]",
             "line": 29,
-            "additionalContext": "Ingress TLS from Kubernetes Secret"
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/frontend-ingress.yaml"
           },
           {
-            "location": "extras/tls-ip-selfsigned/setup.sh",
+            "additionalContext": "certificate generated at deploy time (self-signed certificate) [PQC-0a18a1c7]",
             "line": 30,
-            "additionalContext": "certificate generated at deploy time (self-signed certificate)"
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/setup.sh"
           },
           {
-            "location": "extras/tls-ip-selfsigned/setup.sh",
+            "additionalContext": "certificate generated at deploy time (kubectl create secret tls) [PQC-8eb0d334]",
             "line": 34,
-            "additionalContext": "certificate generated at deploy time (kubectl create secret tls)"
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/setup.sh"
           }
         ]
       },
+      "name": "frontend-tls",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-0895a912"
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:certificate:frontend-tls@bank-of-anthos"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-a0463d08"
+          "value": "PQC-0a18a1c7"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-bfc783ec"
+          "value": "PQC-8eb0d334"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-99a38441"
         },
         {
           "name": "pqc:issuance",
@@ -1287,58 +1388,8 @@
           "value": "true"
         },
         {
-          "name": "pqc:risk_category",
-          "value": "TLS_TRANSPORT"
-        },
-        {
-          "name": "pqc:scope",
-          "value": "deployment_overlay"
-        },
-        {
-          "name": "pqc:severity",
-          "value": "medium"
-        },
-        {
-          "name": "pqc:verified",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:protocol:http-plaintext:istio-gateway",
-      "name": "HTTP without TLS (istio gateway)",
-      "cryptoProperties": {
-        "assetType": "protocol",
-        "protocolProperties": {
-          "type": "other"
-        }
-      },
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "extras/istio/frontend-ingress.yaml",
-            "line": 26,
-            "additionalContext": "pqc.k8s.istio-gateway-plaintext: plain http:// (HTTP)"
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-9744ad90"
-        },
-        {
-          "name": "pqc:library",
-          "value": "Istio networking"
-        },
-        {
-          "name": "pqc:occurrence_scopes",
-          "value": "deployment_overlay"
-        },
-        {
-          "name": "pqc:quantum_vulnerable",
-          "value": "conditional"
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1351,128 +1402,24 @@
         {
           "name": "pqc:severity",
           "value": "medium"
-        },
-        {
-          "name": "pqc:transport_security",
-          "value": "none"
-        },
-        {
-          "name": "pqc:verified",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:protocol:http-plaintext:service-to-service",
-      "name": "HTTP without TLS (service to service)",
-      "cryptoProperties": {
-        "assetType": "protocol",
-        "protocolProperties": {
-          "type": "other"
-        }
-      },
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 662,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 664,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 666,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 668,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 670,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 672,
-            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI)"
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-075e369b"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-399165b4"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-4fecdfd1"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-ad6e775f"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-cb1f4c5e"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-ee5c5a01"
-        },
-        {
-          "name": "pqc:library",
-          "value": "Flask service config (http://)"
-        },
-        {
-          "name": "pqc:occurrence_scopes",
-          "value": "production"
-        },
-        {
-          "name": "pqc:quantum_vulnerable",
-          "value": "conditional"
-        },
-        {
-          "name": "pqc:risk_category",
-          "value": "TLS_TRANSPORT"
-        },
-        {
-          "name": "pqc:scope",
-          "value": "production"
-        },
-        {
-          "name": "pqc:severity",
-          "value": "medium"
-        },
-        {
-          "name": "pqc:transport_security",
-          "value": "none"
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:protocol:postgresql:loopback-sidecar",
-      "name": "PostgreSQL connection via loopback sidecar (127.0.0.1)",
+      "bom-ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar",
       "cryptoProperties": {
         "assetType": "protocol",
         "protocolProperties": {
@@ -1482,52 +1429,46 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/cloudsql/kubernetes-manifests/config.yaml",
+            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host)) [PQC-46cd0419]",
             "line": 52,
-            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host))"
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/config.yaml"
           },
           {
-            "location": "extras/cloudsql/kubernetes-manifests/config.yaml",
-            "line": 65,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host))"
-          },
-          {
-            "location": "src/components/cloud-sql/accounts-db.yaml",
+            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host)) [PQC-85b1f847]",
             "line": 22,
-            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host))"
-          },
-          {
-            "location": "src/components/cloud-sql/ledger-db.yaml",
-            "line": 22,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host))"
-          },
-          {
-            "location": "src/ledgermonolith/init/ledgermonolith.env",
-            "line": 9,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host))"
+            "location": "bank-of-anthos:src/components/cloud-sql/accounts-db.yaml"
           }
         ]
       },
+      "name": "postgresql connection to postgresql://127.0.0.1:5432/accounts-db (loopback sidecar)",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-04f18cef"
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-2318c83c"
+          "value": "PQC-46cd0419"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-7c949d0b"
+          "value": "PQC-85b1f847"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-9d989eab"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-dd933514"
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://127.0.0.1:5432/accounts-db"
         },
         {
           "name": "pqc:library",
@@ -1535,11 +1476,216 @@
         },
         {
           "name": "pqc:occurrence_scopes",
-          "value": "production,deployment_overlay"
+          "value": "deployment_overlay"
         },
         {
           "name": "pqc:quantum_vulnerable",
           "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "low"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "loopback-sidecar"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/contacts"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/userservice"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host)) [PQC-9fc922d8]",
+            "line": 65,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/config.yaml"
+          },
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host)) [PQC-7a14d68d]",
+            "line": 22,
+            "location": "bank-of-anthos:src/components/cloud-sql/ledger-db.yaml"
+          }
+        ]
+      },
+      "name": "jdbc:postgresql connection to postgresql://127.0.0.1:5432/ledger-db (loopback sidecar)",
+      "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-7a14d68d"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-9fc922d8"
+        },
+        {
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://127.0.0.1:5432/ledger-db"
+        },
+        {
+          "name": "pqc:library",
+          "value": "datastore connection string"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "low"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "loopback-sidecar"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/balancereader"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/ledgerwriter"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/transactionhistory"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (loopback_sidecar (127.0.0.1; network TLS handled by the sidecar/host)) [PQC-a0df6477]",
+            "line": 9,
+            "location": "bank-of-anthos:src/ledgermonolith/init/ledgermonolith.env"
+          }
+        ]
+      },
+      "name": "jdbc:postgresql connection to postgresql://127.0.0.1:5432/postgresdb (loopback sidecar)",
+      "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-a0df6477"
+        },
+        {
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://127.0.0.1:5432/postgresdb"
+        },
+        {
+          "name": "pqc:library",
+          "value": "datastore connection string"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "production"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1559,38 +1705,21 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
-          "name": "pqc:used_by",
-          "value": "contacts"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "ledgermonolith"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "ledgerwriter"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "transactionhistory"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "userservice"
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:protocol:postgresql:no-tls-parameter",
-      "name": "PostgreSQL connection (no TLS parameter in URI)",
+      "bom-ref": "crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter",
       "cryptoProperties": {
         "assetType": "protocol",
         "protocolProperties": {
@@ -1600,61 +1729,46 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/postgres-hpa/kubernetes-manifests/config.yaml",
-            "line": 55,
-            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI))"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/config.yaml",
-            "line": 67,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI))"
-          },
-          {
-            "location": "kubernetes-manifests/accounts-db.yaml",
+            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI)) [PQC-4702531a]",
             "line": 17,
-            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI))"
+            "location": "bank-of-anthos:kubernetes-manifests/accounts-db.yaml"
           },
           {
-            "location": "kubernetes-manifests/ledger-db.yaml",
-            "line": 21,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI))"
-          },
-          {
-            "location": "src/accounts/accounts-db/k8s/base/config.yaml",
+            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI)) [PQC-da43ec0e]",
             "line": 25,
-            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI))"
-          },
-          {
-            "location": "src/ledger/ledger-db/k8s/base/config.yaml",
-            "line": 25,
-            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI))"
+            "location": "bank-of-anthos:src/accounts/accounts-db/k8s/base/config.yaml"
           }
         ]
       },
+      "name": "postgresql connection to postgresql://accounts-db:5432/accounts-db (no TLS parameter in URI)",
       "properties": [
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-4c79e7c4"
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-5fbbeef6"
+          "value": "PQC-4702531a"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-c50a57e6"
+          "value": "PQC-da43ec0e"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-cea7f973"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-d734791e"
-        },
-        {
-          "name": "pqc:finding_id",
-          "value": "PQC-e1441017"
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://accounts-db:5432/accounts-db"
         },
         {
           "name": "pqc:library",
@@ -1662,11 +1776,15 @@
         },
         {
           "name": "pqc:occurrence_scopes",
-          "value": "production,deployment_overlay"
+          "value": "production"
         },
         {
           "name": "pqc:quantum_vulnerable",
           "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1686,34 +1804,25 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/contacts"
         },
         {
           "name": "pqc:used_by",
-          "value": "contacts"
+          "value": "bank-of-anthos/userservice"
         },
         {
-          "name": "pqc:used_by",
-          "value": "ledgerwriter"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "transactionhistory"
-        },
-        {
-          "name": "pqc:used_by",
-          "value": "userservice"
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto:protocol:postgresql:tls-disabled",
-      "name": "PostgreSQL connection (sslmode=disable)",
+      "bom-ref": "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
       "cryptoProperties": {
         "assetType": "protocol",
         "protocolProperties": {
@@ -1723,16 +1832,492 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/postgres-hpa/helm-postgres-ha/values.yaml",
-            "line": 65,
-            "additionalContext": "SSLMODE=disable"
+            "additionalContext": "ACCOUNTS_DB_URI = postgresql://… (plaintext (no TLS parameter in URI)) [PQC-473fc413]",
+            "line": 55,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/config.yaml"
+          },
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI)) [PQC-98391d20]",
+            "line": 67,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/config.yaml"
           }
         ]
       },
+      "name": "postgresql connection to postgresql://accounts-db-pgpool:5432/accounts-db (no TLS parameter in URI)",
       "properties": [
         {
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
           "name": "pqc:finding_id",
-          "value": "PQC-1e8b4732"
+          "value": "PQC-473fc413"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-98391d20"
+        },
+        {
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://accounts-db-pgpool:5432/accounts-db"
+        },
+        {
+          "name": "pqc:join:k8s_secret_ref",
+          "value": "default/accounts-db-config"
+        },
+        {
+          "name": "pqc:join:k8s_secret_ref",
+          "value": "default/ledger-db-config"
+        },
+        {
+          "name": "pqc:library",
+          "value": "datastore connection string"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "no-tls-parameter"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/balancereader"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/contacts"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/ledgerwriter"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/transactionhistory"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/userservice"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI)) [PQC-cbef5e0d]",
+            "line": 21,
+            "location": "bank-of-anthos:kubernetes-manifests/ledger-db.yaml"
+          },
+          {
+            "additionalContext": "SPRING_DATASOURCE_URL = jdbc:postgresql://… (plaintext (no TLS parameter in URI)) [PQC-dc58b1dd]",
+            "line": 25,
+            "location": "bank-of-anthos:src/ledger/ledger-db/k8s/base/config.yaml"
+          }
+        ]
+      },
+      "name": "jdbc:postgresql connection to postgresql://ledger-db:5432/postgresdb (no TLS parameter in URI)",
+      "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "datastore"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-cbef5e0d"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-dc58b1dd"
+        },
+        {
+          "name": "pqc:join:db_endpoint_id",
+          "value": "postgresql://ledger-db:5432/postgresdb"
+        },
+        {
+          "name": "pqc:library",
+          "value": "datastore connection string"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "production"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "production"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "no-tls-parameter"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/balancereader"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/ledgerwriter"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/transactionhistory"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:http-plaintext:istio-gateway",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "pqc.k8s.istio-gateway-plaintext: plain http:// (HTTP) [PQC-1fe0d946]",
+            "line": 26,
+            "location": "bank-of-anthos:extras/istio/frontend-ingress.yaml"
+          }
+        ]
+      },
+      "name": "HTTP without TLS (istio gateway)",
+      "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:http-plaintext:istio-gateway"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-1fe0d946"
+        },
+        {
+          "name": "pqc:library",
+          "value": "Istio networking"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "none"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:http-plaintext:service-to-service",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-a6ffc90c]",
+            "line": 662,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-609d75a7]",
+            "line": 664,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-90b2c45b]",
+            "line": 666,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-0dc84122]",
+            "line": 668,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-79895134]",
+            "line": 670,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "pqc.python.tls.plaintext-service-uri: plain http:// (service URI) [PQC-36b7e3b2]",
+            "line": 672,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          }
+        ]
+      },
+      "name": "HTTP without TLS (service to service)",
+      "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:http-plaintext:service-to-service"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "needs_review"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-0dc84122"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-36b7e3b2"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-609d75a7"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-79895134"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-90b2c45b"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-a6ffc90c"
+        },
+        {
+          "name": "pqc:library",
+          "value": "Flask service config (http://)"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "production"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-0dc84122"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-36b7e3b2"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-609d75a7"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-79895134"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-90b2c45b"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-a6ffc90c"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "production"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "none"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/frontend"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "pending_review"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "false"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:postgresql:tls-disabled",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "SSLMODE=disable [PQC-608a11cb]",
+            "line": 65,
+            "location": "bank-of-anthos:extras/postgres-hpa/helm-postgres-ha/values.yaml"
+          }
+        ]
+      },
+      "name": "PostgreSQL connection (sslmode=disable)",
+      "properties": [
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:postgresql:tls-disabled"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "needs_review"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-608a11cb"
         },
         {
           "name": "pqc:library",
@@ -1743,8 +2328,16 @@
           "value": "deployment_overlay"
         },
         {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-608a11cb"
+        },
+        {
           "name": "pqc:quantum_vulnerable",
           "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1763,59 +2356,91 @@
           "value": "sslmode=disable"
         },
         {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "pending_review"
+        },
+        {
           "name": "pqc:verified",
-          "value": "true"
+          "value": "false"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
       "bom-ref": "crypto:protocol:tls:bank-of-anthos-ssl-policy",
-      "name": "TLS (load balancer SSL policy bank-of-anthos-ssl-policy)",
       "cryptoProperties": {
         "assetType": "protocol",
         "protocolProperties": {
-          "type": "tls",
           "cryptoRefArray": [
-            "crypto:certificate:bank-of-anthos-cert"
-          ]
+            "crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
+          ],
+          "type": "tls"
         }
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "iac/tf-multienv-cicd-anthos-autopilot/env-production.tf",
+            "additionalContext": "profile = COMPATIBLE [PQC-70f55f59]",
             "line": 220,
-            "additionalContext": "profile = COMPATIBLE"
+            "location": "bank-of-anthos:iac/tf-multienv-cicd-anthos-autopilot/env-production.tf"
           },
           {
-            "location": "iac/tf-multienv-cicd-anthos-autopilot/env-production.tf",
+            "additionalContext": "min_tls_version = TLS_1_0 [PQC-ecf3737b]",
             "line": 221,
-            "additionalContext": "min_tls_version = TLS_1_0"
+            "location": "bank-of-anthos:iac/tf-multienv-cicd-anthos-autopilot/env-production.tf"
           },
           {
-            "location": "src/frontend/k8s/overlays/production/frontend-config.yaml",
+            "additionalContext": "FrontendConfig applies SSL policy bank-of-anthos-ssl-policy [PQC-b3e022c6]",
             "line": 19,
-            "additionalContext": "FrontendConfig applies SSL policy bank-of-anthos-ssl-policy"
+            "location": "bank-of-anthos:src/frontend/k8s/overlays/production/frontend-config.yaml"
           }
         ]
       },
+      "name": "TLS (load balancer SSL policy bank-of-anthos-ssl-policy)",
       "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "tls-policy"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:tls:bank-of-anthos-ssl-policy"
+        },
         {
           "name": "pqc:classically_weak",
           "value": "true"
         },
         {
-          "name": "pqc:finding_id",
-          "value": "PQC-502f5b7b"
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-6f76c2f9"
+          "value": "PQC-70f55f59"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-e7454cde"
+          "value": "PQC-b3e022c6"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-ecf3737b"
+        },
+        {
+          "name": "pqc:join:tls_policy_ref",
+          "value": "bank-of-anthos-ssl-policy"
         },
         {
           "name": "pqc:library",
@@ -1836,6 +2461,10 @@
         {
           "name": "pqc:quantum_vulnerable",
           "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -1859,269 +2488,509 @@
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
         },
         {
           "name": "pqc:verified",
           "value": "true"
         }
-      ]
+      ],
+      "type": "cryptographic-asset"
     },
     {
-      "type": "cryptographic-asset",
-      "bom-ref": "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
-      "name": "jwt-key/jwtRS256.key (RSA-4096)",
+      "bom-ref": "crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos",
       "cryptoProperties": {
-        "assetType": "related-crypto-material",
-        "relatedCryptoMaterialProperties": {
-          "type": "private-key",
-          "id": "sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
-          "algorithmRef": "crypto:algorithm:rsa-4096",
-          "size": 4096,
-          "format": "PEM",
-          "securedBy": {
-            "mechanism": "None (committed to the repository in a Kubernetes Secret, base64 only)"
-          }
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
         }
       },
       "evidence": {
         "occurrences": [
           {
-            "location": "extras/cloudsql/kubernetes-manifests/balance-reader.yaml",
-            "line": 107,
-            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/config.yaml",
-            "line": 21,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /root/.ssh/publickey (resolved by same directory)"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/contacts.yaml",
-            "line": 85,
-            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/frontend.yaml",
-            "line": 117,
-            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/jwt-secret.yaml",
-            "line": 23,
-            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded)"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/jwt-secret.yaml",
-            "line": 24,
-            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/ledger-writer.yaml",
-            "line": 96,
-            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/transaction-history.yaml",
-            "line": 112,
-            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/userservice.yaml",
-            "line": 49,
-            "additionalContext": "key_path_config: PRIV_KEY_PATH = /root/.ssh/privatekey (resolved by same service)"
-          },
-          {
-            "location": "extras/cloudsql/kubernetes-manifests/userservice.yaml",
-            "line": 91,
-            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer"
-          },
-          {
-            "location": "extras/jwt/jwt-secret.yaml",
-            "line": 23,
-            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded)"
-          },
-          {
-            "location": "extras/jwt/jwt-secret.yaml",
-            "line": 24,
-            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/balance-reader.yaml",
-            "line": 114,
-            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/config.yaml",
-            "line": 22,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory)"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/contacts.yaml",
-            "line": 90,
-            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/frontend.yaml",
-            "line": 146,
-            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/ledger-writer.yaml",
-            "line": 103,
-            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/transaction-history.yaml",
-            "line": 119,
-            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/userservice.yaml",
-            "line": 73,
-            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service)"
-          },
-          {
-            "location": "extras/postgres-hpa/kubernetes-manifests/userservice.yaml",
-            "line": 101,
-            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer"
-          },
-          {
-            "location": "extras/tls-ip-selfsigned/setup.sh",
+            "additionalContext": "Ingress frontend-ingress serves default/frontend-ingress [PQC-69c53ae9]",
             "line": 37,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
+            "location": "bank-of-anthos:extras/tls-domain-managedcerts/managed-certificates.yaml"
           },
           {
-            "location": "iac/acm-multienv-cicd-anthos-autopilot/base/config.yaml",
-            "line": 21,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory)"
+            "additionalContext": "Ingress frontend-ingress serves default/frontend-ingress [PQC-d32046b5]",
+            "line": 20,
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/frontend-ingress.yaml"
           },
           {
-            "location": "iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml",
-            "line": 23,
-            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded)"
-          },
-          {
-            "location": "iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml",
-            "line": 24,
-            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint"
-          },
-          {
-            "location": "iac/acm-multienv-cicd-anthos-autopilot/base/kustomization.yaml",
-            "line": 19,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
-          },
-          {
-            "location": "iac/tf-anthos-gke/boa.tf",
-            "line": 24,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
-          },
-          {
-            "location": "iac/tf-anthos-gke/boa.tf",
-            "line": 25,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
-          },
-          {
-            "location": "kubernetes-manifests/balance-reader.yaml",
-            "line": 147,
-            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "kubernetes-manifests/config.yaml",
-            "line": 21,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory)"
-          },
-          {
-            "location": "kubernetes-manifests/contacts.yaml",
-            "line": 122,
-            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "kubernetes-manifests/frontend.yaml",
-            "line": 151,
-            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "kubernetes-manifests/ledger-writer.yaml",
-            "line": 138,
-            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "kubernetes-manifests/transaction-history.yaml",
-            "line": 151,
-            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "kubernetes-manifests/userservice.yaml",
-            "line": 75,
-            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service)"
-          },
-          {
-            "location": "kubernetes-manifests/userservice.yaml",
-            "line": 129,
-            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer"
-          },
-          {
-            "location": "src/accounts/contacts/contacts.py",
-            "line": 216,
-            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service)"
-          },
-          {
-            "location": "src/accounts/userservice/k8s/base/add-private-key-volume.yaml",
-            "line": 19,
-            "additionalContext": "Kustomize patch mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer"
-          },
-          {
-            "location": "src/accounts/userservice/k8s/base/userservice.yaml",
-            "line": 57,
-            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service)"
-          },
-          {
-            "location": "src/accounts/userservice/userservice.py",
-            "line": 240,
-            "additionalContext": "pqc.python.key.load-key-file-from-env: PRIV_KEY_PATH (resolved by same service)"
-          },
-          {
-            "location": "src/accounts/userservice/userservice.py",
-            "line": 241,
-            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service)"
-          },
-          {
-            "location": "src/components/add-public-key-volume/add-public-key-volume.yaml",
-            "line": 19,
-            "additionalContext": "Kustomize patch mounts jwt-key [jwtRS256.key.pub] as verifier"
-          },
-          {
-            "location": "src/frontend/frontend.py",
-            "line": 674,
-            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service)"
-          },
-          {
-            "location": "src/ledgermonolith/config.yaml",
-            "line": 22,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same service)"
-          },
-          {
-            "location": "src/ledgermonolith/init/install-script.sh",
-            "line": 145,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
-          },
-          {
-            "location": "src/ledgermonolith/init/ledgermonolith.env",
-            "line": 5,
-            "additionalContext": "key_path_config: PUB_KEY_PATH = /opt/monolith/publickey (resolved by same service)"
-          },
-          {
-            "location": "src/ledgermonolith/scripts/build-artifacts.sh",
-            "line": 53,
-            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml"
+            "additionalContext": "Ingress frontend-ingress serves default/frontend-ingress under SSL policy bank-of-anthos-ssl-policy [PQC-cc72303d]",
+            "line": 15,
+            "location": "bank-of-anthos:src/frontend/k8s/overlays/production/frontend-ingress.yaml"
           }
         ]
       },
+      "name": "TLS ingress default/frontend-ingress",
+      "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "tls-ingress"
+        },
+        {
+          "name": "pqc:backend_service",
+          "value": "frontend"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-69c53ae9"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-cc72303d"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-d32046b5"
+        },
+        {
+          "name": "pqc:join:tls_policy_ref",
+          "value": "bank-of-anthos-ssl-policy"
+        },
+        {
+          "name": "pqc:joined_via",
+          "value": "tls_policy_ref=bank-of-anthos-ssl-policy -> crypto:protocol:tls:bank-of-anthos-ssl-policy"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "production,deployment_overlay"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "production"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "tls"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/frontend"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:protocol:tls:ingress:default-frontend@bank-of-anthos",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "Ingress frontend serves default/frontend [PQC-a0d0d9be]",
+            "line": 16,
+            "location": "bank-of-anthos:extras/backup/kubernetes-manifests/ingress.yaml"
+          },
+          {
+            "additionalContext": "Ingress frontend serves default/frontend [PQC-e15e7959]",
+            "line": 168,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/frontend.yaml"
+          },
+          {
+            "additionalContext": "Ingress frontend serves default/frontend [PQC-66924efa]",
+            "line": 16,
+            "location": "bank-of-anthos:src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml"
+          }
+        ]
+      },
+      "name": "TLS ingress default/frontend",
+      "properties": [
+        {
+          "name": "pqc:asset_role",
+          "value": "tls-ingress"
+        },
+        {
+          "name": "pqc:backend_service",
+          "value": "frontend"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#crypto:protocol:tls:ingress:default-frontend@bank-of-anthos"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-66924efa"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-a0d0d9be"
+        },
+        {
+          "name": "pqc:finding_id",
+          "value": "PQC-e15e7959"
+        },
+        {
+          "name": "pqc:occurrence_scopes",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:quantum_vulnerable",
+          "value": "conditional"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:risk_category",
+          "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:scope",
+          "value": "deployment_overlay"
+        },
+        {
+          "name": "pqc:severity",
+          "value": "medium"
+        },
+        {
+          "name": "pqc:transport_security",
+          "value": "unknown"
+        },
+        {
+          "name": "pqc:used_by",
+          "value": "bank-of-anthos/frontend"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verified",
+          "value": "true"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto:algorithm:rsa:signature:4096:other",
+          "format": "PEM",
+          "id": "sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
+          "securedBy": {
+            "mechanism": "None (committed to the repository in a Kubernetes Secret, base64 only)"
+          },
+          "size": 4096,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-03cb0e78]",
+            "line": 107,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/balance-reader.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /root/.ssh/publickey (resolved by same directory) [PQC-cb1a4161]",
+            "line": 21,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/config.yaml"
+          },
+          {
+            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-3e923108]",
+            "line": 85,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/contacts.yaml"
+          },
+          {
+            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-2f6b84f6]",
+            "line": 117,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/frontend.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded) [PQC-049d05db]",
+            "line": 23,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint [PQC-c79bbd92]",
+            "line": 24,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-8f01ec2e]",
+            "line": 96,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/ledger-writer.yaml"
+          },
+          {
+            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-3a3d4b63]",
+            "line": 112,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/transaction-history.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PRIV_KEY_PATH = /root/.ssh/privatekey (resolved by same service) [PQC-a5b99547]",
+            "line": 49,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer [PQC-55ef6598]",
+            "line": 91,
+            "location": "bank-of-anthos:extras/cloudsql/kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded) [PQC-1502e5e4]",
+            "line": 23,
+            "location": "bank-of-anthos:extras/jwt/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint [PQC-d006ac4a]",
+            "line": 24,
+            "location": "bank-of-anthos:extras/jwt/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-c149d438]",
+            "line": 114,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/balance-reader.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory) [PQC-157d2602]",
+            "line": 22,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/config.yaml"
+          },
+          {
+            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-110a8465]",
+            "line": 90,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/contacts.yaml"
+          },
+          {
+            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-81df2c6a]",
+            "line": 146,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/frontend.yaml"
+          },
+          {
+            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-dab0250b]",
+            "line": 103,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/ledger-writer.yaml"
+          },
+          {
+            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-b885a703]",
+            "line": 119,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/transaction-history.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service) [PQC-86ff4bbe]",
+            "line": 73,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer [PQC-f99df2e7]",
+            "line": 101,
+            "location": "bank-of-anthos:extras/postgres-hpa/kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-97bcadc0]",
+            "line": 37,
+            "location": "bank-of-anthos:extras/tls-ip-selfsigned/setup.sh"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory) [PQC-b86aa579]",
+            "line": 21,
+            "location": "bank-of-anthos:iac/acm-multienv-cicd-anthos-autopilot/base/config.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key: RSA-4096 private key (value not recorded) [PQC-2268cca4]",
+            "line": 23,
+            "location": "bank-of-anthos:iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "jwt-key item jwtRS256.key.pub: public half, same fingerprint [PQC-653f38ba]",
+            "line": 24,
+            "location": "bank-of-anthos:iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-e97d15a1]",
+            "line": 19,
+            "location": "bank-of-anthos:iac/acm-multienv-cicd-anthos-autopilot/base/kustomization.yaml"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-10346ddf]",
+            "line": 24,
+            "location": "bank-of-anthos:iac/tf-anthos-gke/boa.tf"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-d50a82dc]",
+            "line": 25,
+            "location": "bank-of-anthos:iac/tf-anthos-gke/boa.tf"
+          },
+          {
+            "additionalContext": "balancereader mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-95d84b36]",
+            "line": 147,
+            "location": "bank-of-anthos:kubernetes-manifests/balance-reader.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same directory) [PQC-bb84cc69]",
+            "line": 21,
+            "location": "bank-of-anthos:kubernetes-manifests/config.yaml"
+          },
+          {
+            "additionalContext": "contacts mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-d6b89b34]",
+            "line": 122,
+            "location": "bank-of-anthos:kubernetes-manifests/contacts.yaml"
+          },
+          {
+            "additionalContext": "frontend mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-986e2be4]",
+            "line": 151,
+            "location": "bank-of-anthos:kubernetes-manifests/frontend.yaml"
+          },
+          {
+            "additionalContext": "ledgerwriter mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-0c46cff2]",
+            "line": 138,
+            "location": "bank-of-anthos:kubernetes-manifests/ledger-writer.yaml"
+          },
+          {
+            "additionalContext": "transactionhistory mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-0d503160]",
+            "line": 151,
+            "location": "bank-of-anthos:kubernetes-manifests/transaction-history.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service) [PQC-b5e08b3a]",
+            "line": 75,
+            "location": "bank-of-anthos:kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "userservice mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer [PQC-00ac6b0b]",
+            "line": 129,
+            "location": "bank-of-anthos:kubernetes-manifests/userservice.yaml"
+          },
+          {
+            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service) [PQC-6dee717f]",
+            "line": 216,
+            "location": "bank-of-anthos:src/accounts/contacts/contacts.py"
+          },
+          {
+            "additionalContext": "Kustomize patch mounts jwt-key [jwtRS256.key,jwtRS256.key.pub] as token_issuer [PQC-6636906f]",
+            "line": 19,
+            "location": "bank-of-anthos:src/accounts/userservice/k8s/base/add-private-key-volume.yaml"
+          },
+          {
+            "additionalContext": "key_path_config: PRIV_KEY_PATH = /tmp/.ssh/privatekey (resolved by same service) [PQC-685f9506]",
+            "line": 57,
+            "location": "bank-of-anthos:src/accounts/userservice/k8s/base/userservice.yaml"
+          },
+          {
+            "additionalContext": "pqc.python.key.load-key-file-from-env: PRIV_KEY_PATH (resolved by same service) [PQC-022d710a]",
+            "line": 240,
+            "location": "bank-of-anthos:src/accounts/userservice/userservice.py"
+          },
+          {
+            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service) [PQC-858a4257]",
+            "line": 241,
+            "location": "bank-of-anthos:src/accounts/userservice/userservice.py"
+          },
+          {
+            "additionalContext": "Kustomize patch mounts jwt-key [jwtRS256.key.pub] as verifier [PQC-86a45a37]",
+            "line": 19,
+            "location": "bank-of-anthos:src/components/add-public-key-volume/add-public-key-volume.yaml"
+          },
+          {
+            "additionalContext": "pqc.python.key.load-key-file-from-env: PUB_KEY_PATH (resolved by same service) [PQC-6e81818c]",
+            "line": 674,
+            "location": "bank-of-anthos:src/frontend/frontend.py"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /tmp/.ssh/publickey (resolved by same service) [PQC-ac9ec473]",
+            "line": 22,
+            "location": "bank-of-anthos:src/ledgermonolith/config.yaml"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-12a62b42]",
+            "line": 145,
+            "location": "bank-of-anthos:src/ledgermonolith/init/install-script.sh"
+          },
+          {
+            "additionalContext": "key_path_config: PUB_KEY_PATH = /opt/monolith/publickey (resolved by same service) [PQC-f295c65b]",
+            "line": 5,
+            "location": "bank-of-anthos:src/ledgermonolith/init/ledgermonolith.env"
+          },
+          {
+            "additionalContext": "key_material_reference: applies / mounts jwt-secret.yaml [PQC-d41dee26]",
+            "line": 53,
+            "location": "bank-of-anthos:src/ledgermonolith/scripts/build-artifacts.sh"
+          }
+        ]
+      },
+      "name": "jwt-key/jwtRS256.key (RSA-4096)",
       "properties": [
         {
           "name": "pqc:asset_ref",
           "value": "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
+        },
+        {
+          "name": "pqc:bom_link",
+          "value": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1#key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "high"
+        },
+        {
+          "name": "pqc:confidence",
+          "value": "needs_review"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "infra"
+        },
+        {
+          "name": "pqc:detected_by",
+          "value": "semgrep"
         },
         {
           "name": "pqc:exposure",
@@ -2129,187 +2998,195 @@
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-02737af3"
+          "value": "PQC-00ac6b0b"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-1dfb5af8"
+          "value": "PQC-022d710a"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-1e5a230a"
+          "value": "PQC-03cb0e78"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-1eda4cc3"
+          "value": "PQC-049d05db"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-24404658"
+          "value": "PQC-0c46cff2"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-2467f0bb"
+          "value": "PQC-0d503160"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-2996fc2a"
+          "value": "PQC-10346ddf"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-2dc3aa44"
+          "value": "PQC-110a8465"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-2f66e1f7"
+          "value": "PQC-12a62b42"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-31b7cf25"
+          "value": "PQC-1502e5e4"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-34c0164c"
+          "value": "PQC-157d2602"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-4012a341"
+          "value": "PQC-2268cca4"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-4b04a657"
+          "value": "PQC-2f6b84f6"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-4d4c0fa4"
+          "value": "PQC-3a3d4b63"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-50f7ec02"
+          "value": "PQC-3e923108"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-5122f7ea"
+          "value": "PQC-55ef6598"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-56ec5ff1"
+          "value": "PQC-653f38ba"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-5a7ce784"
+          "value": "PQC-6636906f"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-5ec08b91"
+          "value": "PQC-685f9506"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-63aaa2a6"
+          "value": "PQC-6dee717f"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-64e6c993"
+          "value": "PQC-6e81818c"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-70956c5b"
+          "value": "PQC-81df2c6a"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-7c620423"
+          "value": "PQC-858a4257"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-7d908819"
+          "value": "PQC-86a45a37"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-85753de3"
+          "value": "PQC-86ff4bbe"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-973e65ef"
+          "value": "PQC-8f01ec2e"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-9c5fde6c"
+          "value": "PQC-95d84b36"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-a7ac1534"
+          "value": "PQC-97bcadc0"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-a9260e45"
+          "value": "PQC-986e2be4"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-aadfa241"
+          "value": "PQC-a5b99547"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-ab3ee5b6"
+          "value": "PQC-ac9ec473"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-b628c29a"
+          "value": "PQC-b5e08b3a"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-c103ac7a"
+          "value": "PQC-b86aa579"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-c6e15640"
+          "value": "PQC-b885a703"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-ca525ba6"
+          "value": "PQC-bb84cc69"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-cc54505c"
+          "value": "PQC-c149d438"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-d4ed7221"
+          "value": "PQC-c79bbd92"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-d68ca192"
+          "value": "PQC-cb1a4161"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-d6f98cea"
+          "value": "PQC-d006ac4a"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-dd5b62fd"
+          "value": "PQC-d41dee26"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-e1c71ec4"
+          "value": "PQC-d50a82dc"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-f1a918d6"
+          "value": "PQC-d6b89b34"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-f761f0b6"
+          "value": "PQC-dab0250b"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-f8419e07"
+          "value": "PQC-e97d15a1"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-ff93a0a8"
+          "value": "PQC-f295c65b"
         },
         {
           "name": "pqc:finding_id",
-          "value": "PQC-ffd99625"
+          "value": "PQC-f99df2e7"
+        },
+        {
+          "name": "pqc:join:k8s_secret_ref",
+          "value": "default/jwt-key"
+        },
+        {
+          "name": "pqc:join:pubkey_sha256",
+          "value": "2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
         },
         {
           "name": "pqc:key_pair",
@@ -2340,12 +3217,96 @@
           "value": "RSA PRIVATE KEY"
         },
         {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-022d710a"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-10346ddf"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-12a62b42"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-157d2602"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-685f9506"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-6dee717f"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-6e81818c"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-858a4257"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-86ff4bbe"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-97bcadc0"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-a5b99547"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-ac9ec473"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-b5e08b3a"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-b86aa579"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-bb84cc69"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-cb1a4161"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-d41dee26"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-d50a82dc"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-e97d15a1"
+        },
+        {
+          "name": "pqc:pending_review_finding_id",
+          "value": "PQC-f295c65b"
+        },
+        {
           "name": "pqc:public_key_sha256",
           "value": "2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
         },
         {
           "name": "pqc:quantum_vulnerable",
           "value": "true"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
         },
         {
           "name": "pqc:risk_category",
@@ -2365,237 +3326,581 @@
         },
         {
           "name": "pqc:token_issuer_services",
-          "value": "userservice"
+          "value": "bank-of-anthos/userservice"
         },
         {
           "name": "pqc:used_by",
-          "value": "balancereader"
+          "value": "bank-of-anthos/balancereader"
         },
         {
           "name": "pqc:used_by",
-          "value": "contacts"
+          "value": "bank-of-anthos/contacts"
         },
         {
           "name": "pqc:used_by",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgermonolith"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
           "name": "pqc:used_by",
-          "value": "ledgerwriter"
+          "value": "bank-of-anthos/ledgerwriter"
         },
         {
           "name": "pqc:used_by",
-          "value": "transactionhistory"
+          "value": "bank-of-anthos/transactionhistory"
         },
         {
           "name": "pqc:used_by",
-          "value": "userservice"
+          "value": "bank-of-anthos/userservice"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "auto_verified_high_confidence"
+        },
+        {
+          "name": "pqc:verification_status",
+          "value": "pending_review"
         },
         {
           "name": "pqc:verified",
-          "value": "true"
+          "value": "partial"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "balancereader"
+          "value": "bank-of-anthos/balancereader"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "contacts"
+          "value": "bank-of-anthos/contacts"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "frontend"
+          "value": "bank-of-anthos/frontend"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "ledgermonolith"
+          "value": "bank-of-anthos/ledgermonolith"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "ledgerwriter"
+          "value": "bank-of-anthos/ledgerwriter"
         },
         {
           "name": "pqc:verifier_services",
-          "value": "transactionhistory"
+          "value": "bank-of-anthos/transactionhistory"
         }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "repo:bank-of-anthos",
+      "externalReferences": [
+        {
+          "comment": "per-repository CBOM repos/bank-of-anthos-cbom.json",
+          "type": "bom",
+          "url": "urn:cdx:f19aada3-e69d-5677-b925-012eca7aaa27/1"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos.git"
+        }
+      ],
+      "name": "bank-of-anthos",
+      "properties": [
+        {
+          "name": "pqc:bom_serial",
+          "value": "urn:uuid:f19aada3-e69d-5677-b925-012eca7aaa27"
+        },
+        {
+          "name": "pqc:branch",
+          "value": "main"
+        },
+        {
+          "name": "pqc:commit_sha",
+          "value": "db35fea9fd090150e2398106aadb475576f80d94"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "tier2"
+        },
+        {
+          "name": "pqc:repo_id",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:repo_type",
+          "value": "service"
+        },
+        {
+          "name": "pqc:stacks",
+          "value": "java"
+        },
+        {
+          "name": "pqc:stacks",
+          "value": "javascript"
+        },
+        {
+          "name": "pqc:stacks",
+          "value": "kubernetes"
+        },
+        {
+          "name": "pqc:stacks",
+          "value": "python"
+        },
+        {
+          "name": "pqc:stacks",
+          "value": "terraform"
+        },
+        {
+          "name": "pqc:team",
+          "value": "bank-of-anthos"
+        }
+      ],
+      "type": "application",
+      "version": "db35fea9fd090150e2398106aadb475576f80d94"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "complete",
+      "assemblies": [
+        "crypto:algorithm:bcrypt:kdf:-:keyderive",
+        "crypto:algorithm:rs256:signature:4096:sign",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:algorithm:rsa:signature:2048:keygen",
+        "crypto:algorithm:rsa:signature:4096:other",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter",
+        "crypto:protocol:http-plaintext:istio-gateway",
+        "crypto:protocol:tls:bank-of-anthos-ssl-policy",
+        "crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos",
+        "crypto:protocol:tls:ingress:default-frontend@bank-of-anthos"
+      ]
+    },
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "crypto:protocol:http-plaintext:service-to-service",
+        "crypto:protocol:postgresql:tls-disabled",
+        "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
+        "repo:bank-of-anthos",
+        "workspace:bank-of-anthos-reference"
+      ]
+    },
+    {
+      "aggregate": "unknown",
+      "assemblies": [
+        "crypto:certificate:bank-of-anthos-cert@bank-of-anthos",
+        "crypto:certificate:bank-ssl-certificate@bank-of-anthos",
+        "crypto:certificate:frontend-tls@bank-of-anthos"
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "app:balancereader",
       "dependsOn": [
         "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-        "crypto:algorithm:rs256:verify",
-        "crypto:algorithm:rsa-4096",
-        "crypto:protocol:postgresql:loopback-sidecar",
-        "crypto:protocol:postgresql:no-tls-parameter",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:algorithm:rsa:signature:4096:other",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:balancereader"
     },
     {
-      "ref": "app:bank-of-anthos",
-      "dependsOn": [
-        "app:balancereader",
-        "app:contacts",
-        "app:frontend",
-        "app:ledgermonolith",
-        "app:ledgerwriter",
-        "app:transactionhistory",
-        "app:userservice",
-        "container:postgres:16.15-alpine",
-        "crypto:certificate:bank-ssl-certificate",
-        "crypto:certificate:frontend-tls",
-        "crypto:protocol:http-plaintext:istio-gateway",
-        "crypto:protocol:postgresql:tls-disabled"
-      ]
-    },
-    {
-      "ref": "app:contacts",
       "dependsOn": [
         "container:python:3.14.7-slim",
-        "crypto:algorithm:rs256:verify",
-        "crypto:protocol:postgresql:loopback-sidecar",
-        "crypto:protocol:postgresql:no-tls-parameter",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:contacts"
     },
     {
-      "ref": "app:frontend",
       "dependsOn": [
         "container:python:3.14.7-slim",
-        "crypto:algorithm:rs256:verify",
-        "crypto:certificate:bank-of-anthos-cert",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:certificate:bank-of-anthos-cert@bank-of-anthos",
         "crypto:protocol:http-plaintext:service-to-service",
         "crypto:protocol:tls:bank-of-anthos-ssl-policy",
+        "crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos",
+        "crypto:protocol:tls:ingress:default-frontend@bank-of-anthos",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:frontend"
     },
     {
-      "ref": "app:ledgermonolith",
       "dependsOn": [
         "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-        "crypto:algorithm:rs256:verify",
-        "crypto:algorithm:rsa-4096",
-        "crypto:protocol:postgresql:loopback-sidecar",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:algorithm:rsa:signature:4096:other",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:ledgermonolith"
     },
     {
-      "ref": "app:ledgerwriter",
       "dependsOn": [
         "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-        "crypto:algorithm:rs256:verify",
-        "crypto:algorithm:rsa-4096",
-        "crypto:protocol:postgresql:loopback-sidecar",
-        "crypto:protocol:postgresql:no-tls-parameter",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:algorithm:rsa:signature:4096:other",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:ledgerwriter"
     },
     {
-      "ref": "app:transactionhistory",
       "dependsOn": [
         "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-        "crypto:algorithm:rs256:verify",
-        "crypto:algorithm:rsa-4096",
-        "crypto:protocol:postgresql:loopback-sidecar",
-        "crypto:protocol:postgresql:no-tls-parameter",
+        "crypto:algorithm:rs256:signature:4096:verify",
+        "crypto:algorithm:rsa:signature:4096:other",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:transactionhistory"
     },
     {
-      "ref": "app:userservice",
       "dependsOn": [
         "container:python:3.14.7-slim",
-        "crypto:algorithm:bcrypt",
-        "crypto:algorithm:rs256:sign",
-        "crypto:protocol:postgresql:loopback-sidecar",
-        "crypto:protocol:postgresql:no-tls-parameter",
+        "crypto:algorithm:bcrypt:kdf:-:keyderive",
+        "crypto:algorithm:rs256:signature:4096:sign",
+        "crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar",
+        "crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter",
+        "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter",
         "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
-      ]
+      ],
+      "ref": "app:bank-of-anthos:userservice"
     },
     {
-      "ref": "container:eclipse-temurin:17.0.4.1_1-jre-alpine",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "container:eclipse-temurin:17.0.4.1_1-jre-alpine"
     },
     {
-      "ref": "container:postgres:16.15-alpine",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "container:postgres:16.15-alpine"
     },
     {
-      "ref": "container:python:3.14.7-slim",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "container:python:3.14.7-slim"
     },
     {
-      "ref": "crypto:algorithm:bcrypt",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:algorithm:bcrypt:kdf:-:keyderive"
     },
     {
-      "ref": "crypto:algorithm:rs256:sign",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:algorithm:rs256:signature:4096:sign"
     },
     {
-      "ref": "crypto:algorithm:rs256:verify",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:algorithm:rs256:signature:4096:verify"
     },
     {
-      "ref": "crypto:algorithm:rsa-2048",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:algorithm:rsa:signature:2048:keygen"
     },
     {
-      "ref": "crypto:algorithm:rsa-4096",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:algorithm:rsa:signature:4096:other"
     },
     {
-      "ref": "crypto:certificate:bank-of-anthos-cert",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
     },
     {
-      "ref": "crypto:certificate:bank-ssl-certificate",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:certificate:bank-ssl-certificate@bank-of-anthos"
     },
     {
-      "ref": "crypto:certificate:frontend-tls",
       "dependsOn": [
-        "crypto:algorithm:rsa-2048"
-      ]
+        "crypto:algorithm:rsa:signature:2048:keygen"
+      ],
+      "ref": "crypto:certificate:frontend-tls@bank-of-anthos"
     },
     {
-      "ref": "crypto:protocol:http-plaintext:istio-gateway",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar"
     },
     {
-      "ref": "crypto:protocol:http-plaintext:service-to-service",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar"
     },
     {
-      "ref": "crypto:protocol:postgresql:loopback-sidecar",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar"
     },
     {
-      "ref": "crypto:protocol:postgresql:no-tls-parameter",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter"
     },
     {
-      "ref": "crypto:protocol:postgresql:tls-disabled",
-      "dependsOn": []
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter"
     },
     {
-      "ref": "crypto:protocol:tls:bank-of-anthos-ssl-policy",
+      "dependsOn": [],
+      "ref": "crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:protocol:http-plaintext:istio-gateway"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:protocol:http-plaintext:service-to-service"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:protocol:postgresql:tls-disabled"
+    },
+    {
       "dependsOn": [
-        "crypto:certificate:bank-of-anthos-cert"
-      ]
+        "crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
+      ],
+      "ref": "crypto:protocol:tls:bank-of-anthos-ssl-policy"
     },
     {
-      "ref": "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d",
       "dependsOn": [
-        "crypto:algorithm:rsa-4096"
+        "crypto:protocol:tls:bank-of-anthos-ssl-policy"
+      ],
+      "ref": "crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:protocol:tls:ingress:default-frontend@bank-of-anthos"
+    },
+    {
+      "dependsOn": [
+        "crypto:algorithm:rsa:signature:4096:other"
+      ],
+      "ref": "key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
+    },
+    {
+      "dependsOn": [
+        "app:bank-of-anthos:balancereader",
+        "app:bank-of-anthos:contacts",
+        "app:bank-of-anthos:frontend",
+        "app:bank-of-anthos:ledgermonolith",
+        "app:bank-of-anthos:ledgerwriter",
+        "app:bank-of-anthos:transactionhistory",
+        "app:bank-of-anthos:userservice",
+        "container:postgres:16.15-alpine",
+        "crypto:certificate:bank-ssl-certificate@bank-of-anthos",
+        "crypto:certificate:frontend-tls@bank-of-anthos",
+        "crypto:protocol:http-plaintext:istio-gateway",
+        "crypto:protocol:postgresql:tls-disabled"
+      ],
+      "ref": "repo:bank-of-anthos"
+    },
+    {
+      "dependsOn": [
+        "repo:bank-of-anthos"
+      ],
+      "ref": "workspace:bank-of-anthos-reference"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "workspace:bank-of-anthos-reference",
+      "description": "Cryptographic inventory of workspace bank-of-anthos-reference: 1 repositories",
+      "name": "bank-of-anthos",
+      "properties": [
+        {
+          "name": "pqc:client",
+          "value": "bank-of-anthos"
+        },
+        {
+          "name": "pqc:workspace_id",
+          "value": "bank-of-anthos-reference"
+        }
+      ],
+      "type": "application",
+      "version": "2fd4c362ad78"
+    },
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "pqc:blind_spot",
+        "value": "bank-of-anthos: 11 finding cluster(s) await review (review_pack.jsonl); their components are incomplete"
+      },
+      {
+        "name": "pqc:blind_spot",
+        "value": "bank-of-anthos: 26 site(s) take the algorithm or key from a runtime value or a provider (UNKNOWN-DYNAMIC); static analysis cannot name it"
+      },
+      {
+        "name": "pqc:blind_spot",
+        "value": "bank-of-anthos: Semgrep skipped 1 file(s): exceeded_size_limit"
+      },
+      {
+        "name": "pqc:client",
+        "value": "bank-of-anthos"
+      },
+      {
+        "name": "pqc:components_in_more_than_one_repository",
+        "value": "0"
+      },
+      {
+        "name": "pqc:discovery_findings",
+        "value": "120"
+      },
+      {
+        "name": "pqc:discovery_findings_mapped",
+        "value": "106"
+      },
+      {
+        "name": "pqc:excluded:JWT decoded without signature verification: no primitive exercised",
+        "value": "1"
+      },
+      {
+        "name": "pqc:excluded:scope documentation",
+        "value": "5"
+      },
+      {
+        "name": "pqc:excluded:scope test_or_example",
+        "value": "5"
+      },
+      {
+        "name": "pqc:excluded:static credential, not a cryptographic asset",
+        "value": "3"
+      },
+      {
+        "name": "pqc:included_scopes",
+        "value": "production,deployment_overlay"
+      },
+      {
+        "name": "pqc:join_key_edges",
+        "value": "1"
+      },
+      {
+        "name": "pqc:repositories",
+        "value": "1"
+      },
+      {
+        "name": "pqc:repository",
+        "value": "bank-of-anthos@db35fea9fd090150e2398106aadb475576f80d94"
+      },
+      {
+        "name": "pqc:review:auto_verified_high_confidence",
+        "value": "83"
+      },
+      {
+        "name": "pqc:review:excluded_scope",
+        "value": "10"
+      },
+      {
+        "name": "pqc:review:pending_review",
+        "value": "27"
+      },
+      {
+        "name": "pqc:ruleset_sha256",
+        "value": "5278d8b4d65c78b497d104f269199e49b3c36561ae4669cde26187ba97b9e676"
+      },
+      {
+        "name": "pqc:scope_findings:deployment_overlay",
+        "value": "52"
+      },
+      {
+        "name": "pqc:scope_findings:documentation",
+        "value": "5"
+      },
+      {
+        "name": "pqc:scope_findings:production",
+        "value": "58"
+      },
+      {
+        "name": "pqc:scope_findings:test_or_example",
+        "value": "5"
+      },
+      {
+        "name": "pqc:static_limits",
+        "value": "static discovery only: keys and certificates issued or mounted at runtime, TLS policy held outside the repository and transitive library defaults are not visible"
+      },
+      {
+        "name": "pqc:workspace_id",
+        "value": "bank-of-anthos-reference"
+      }
+    ],
+    "timestamp": "2026-09-18T15:38:44Z",
+    "tools": {
+      "components": [
+        {
+          "bom-ref": "tool:openssl",
+          "description": "Key metadata only (-text_pub / -pubout); private components never printed",
+          "name": "openssl",
+          "type": "application",
+          "version": "LibreSSL 3.3.6"
+        },
+        {
+          "bom-ref": "tool:pqc-toolkit",
+          "description": "Deterministic PQC discovery: Semgrep rules, stdlib infra/key scanner, normaliser, CBOM builder",
+          "name": "pqc-toolkit",
+          "properties": [
+            {
+              "name": "pqc:rule_files",
+              "value": "java-crypto-jca.yaml"
+            },
+            {
+              "name": "pqc:rule_files",
+              "value": "java-jwt-spring.yaml"
+            },
+            {
+              "name": "pqc:rule_files",
+              "value": "k8s-infra-tls.yaml"
+            },
+            {
+              "name": "pqc:rule_files",
+              "value": "python-crypto.yaml"
+            },
+            {
+              "name": "pqc:rule_files",
+              "value": "ts-node-crypto.yaml"
+            },
+            {
+              "name": "pqc:scripts",
+              "value": "build_repo_cbom.py"
+            },
+            {
+              "name": "pqc:scripts",
+              "value": "normalize_findings.py"
+            },
+            {
+              "name": "pqc:scripts",
+              "value": "scan_infra_crypto.py"
+            }
+          ],
+          "type": "application",
+          "version": "ruleset-5278d8b4d65c"
+        },
+        {
+          "bom-ref": "tool:semgrep",
+          "group": "semgrep",
+          "name": "semgrep",
+          "type": "application",
+          "version": "1.136.0"
+        }
       ]
     }
-  ]
+  },
+  "serialNumber": "urn:uuid:24a59dcd-9303-54a7-a6f5-33d441ae8c65",
+  "specVersion": "1.6",
+  "version": 1
 }

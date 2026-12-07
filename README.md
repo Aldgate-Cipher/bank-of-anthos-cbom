@@ -37,8 +37,8 @@ byte-identical to the downloads on the Sample Audit page:
 
 ```
 ab8e126b89e069dcf4e9e27d51e54c9fb4b0455c46108890427dafc6e04ec399  bank-of-anthos-cbom.json
-4374b9d487467a2698059a1c7ea7a7a827870bdcf3d8f5fa8ebef1f17c07ba93  reports/bank-of-anthos-blast-radius-report.pdf
-c5de599a64a26e6875bd201fc801b1003af6e95d68cfac78b651627f7ddf74bc  reports/bank-of-anthos-remediation-strategy.pdf
+0c40125f01f3956e0daf952395464c7d2c54a133b3ee561ede105cdf0666c852  reports/bank-of-anthos-blast-radius-report.pdf
+c2fb74cceef05635d8a3b3294caa9dccada8d9db68b93b62586118693b0e44fd  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics

@@ -4,8 +4,9 @@ An unredacted CycloneDX 1.6 Cryptography Bill of Materials (CBOM) for Google Clo
 [`bank-of-anthos`](https://github.com/GoogleCloudPlatform/bank-of-anthos) microservice banking stack,
 with the two reports generated from it: the Cryptographic Blast-Radius Report and the PQC Remediation
 Strategy. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of our Tier 1
-Cryptographic Discovery Audit deliverable. The same figures, as a web page, are on the
-[Sample Audit](https://aldgatecipher.co.uk/sample-audit/) page.
+Cryptographic Discovery Audit deliverable. The same figures are on the
+[Sample Audit](https://aldgatecipher.co.uk/sample-audit/) page, with an interactive explorer that
+follows each asset from the system map to the cited line, its CBOM entry and the fix.
 
 This is an open-source reference audit. It is not a client engagement, and nothing here is a
 vulnerability disclosure: `bank-of-anthos` is a demonstration application.
@@ -24,21 +25,21 @@ vulnerability disclosure: `bank-of-anthos` is a demonstration application.
 
 | File | Contents |
 |---|---|
-| [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (116 KB) |
-| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (9 pages): where cryptography is shared, and what one change reaches |
+| [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (113 KB) |
+| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (10 pages): where cryptography is shared, what one change reaches, and the reason recorded for each reviewer verdict |
 | [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (15 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
 | [`validation-report.txt`](validation-report.txt) | The lines of the build's validation output that concern the published CBOM |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | SHA-256 checksums of the CBOM and both reports |
 | [`LICENSE`](LICENSE) | Creative Commons Attribution 4.0 International |
 
-Both reports are generated from the CBOM without a language model: every figure, commit and finding ID
-in them is read from the inventory, and each cites the CBOM by its SHA-256. The CBOM and the reports are
+Both reports are generated from the CBOM by code: every figure, commit and finding ID in them is read
+from the inventory, and each cites the CBOM by its SHA-256. The CBOM and the reports are
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-ab8e126b89e069dcf4e9e27d51e54c9fb4b0455c46108890427dafc6e04ec399  bank-of-anthos-cbom.json
-0c40125f01f3956e0daf952395464c7d2c54a133b3ee561ede105cdf0666c852  reports/bank-of-anthos-blast-radius-report.pdf
-c2fb74cceef05635d8a3b3294caa9dccada8d9db68b93b62586118693b0e44fd  reports/bank-of-anthos-remediation-strategy.pdf
+0615f90cfbcc1172793c417507b00323a6a89c43a96ba213596032a975fc93b9  bank-of-anthos-cbom.json
+ba56b077c10bbb777d1e56367976f02dc07dec5ad4d038986b642568c9003dba  reports/bank-of-anthos-blast-radius-report.pdf
+9e2fd78552c05a23c8b3b8e42f76978a6c3697e39e5315c2281b61ba7560bf22  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics
@@ -52,7 +53,8 @@ c2fb74cceef05635d8a3b3294caa9dccada8d9db68b93b62586118693b0e44fd  reports/bank-o
 | Production findings on container base images | 10 |
 | Production findings that are not a cryptographic asset (3 static credentials, 1 token decode that verifies nothing) | 4 |
 | Verified automatically by a high-confidence rule | 83 |
-| Awaiting a reviewer's verdict, marked incomplete in the CBOM | 27 |
+| Confirmed by a reviewer's verdict; the reason for each is in Appendix A of the Blast-Radius Report | 27 |
+| Awaiting review | 0 |
 
 | CBOM content | Count |
 |---|---|

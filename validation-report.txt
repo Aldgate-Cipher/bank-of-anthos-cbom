@@ -1,0 +1,2 @@
+formats enforced: date, date-time, email, hostname, idn-email, idn-hostname, ipv4, ipv6, iri, iri-reference, json-pointer, regex, relative-json-pointer, time, uri, uri-reference, uri-template
+CycloneDX 1.6 schema + integrity check of bank-of-anthos-cbom.json: 25 components, 26 dependency entries, 0 errors

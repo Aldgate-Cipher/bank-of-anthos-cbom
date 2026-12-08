@@ -1,3 +1,3 @@
-0615f90cfbcc1172793c417507b00323a6a89c43a96ba213596032a975fc93b9  bank-of-anthos-cbom.json
-ba56b077c10bbb777d1e56367976f02dc07dec5ad4d038986b642568c9003dba  reports/bank-of-anthos-blast-radius-report.pdf
-9e2fd78552c05a23c8b3b8e42f76978a6c3697e39e5315c2281b61ba7560bf22  reports/bank-of-anthos-remediation-strategy.pdf
+8557034f546b2f345dc9e332460771a86f16ba3052fe3b138621ca29868432ee  bank-of-anthos-cbom.json
+ba08ae200fa710c3229c66604aef5f247a752282fd7961df9fd8d5854c0c7819  reports/bank-of-anthos-blast-radius-report.pdf
+b7e9ad0b0a00dce8b65270cf7e2a72c41a77380dd81c27c27936ae5b07eb22ca  reports/bank-of-anthos-remediation-strategy.pdf

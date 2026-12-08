@@ -37,9 +37,9 @@ from the inventory, and each cites the CBOM by its SHA-256. The CBOM and the rep
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-8557034f546b2f345dc9e332460771a86f16ba3052fe3b138621ca29868432ee  bank-of-anthos-cbom.json
-ba08ae200fa710c3229c66604aef5f247a752282fd7961df9fd8d5854c0c7819  reports/bank-of-anthos-blast-radius-report.pdf
-b7e9ad0b0a00dce8b65270cf7e2a72c41a77380dd81c27c27936ae5b07eb22ca  reports/bank-of-anthos-remediation-strategy.pdf
+a431c232df141ae942bda5cd87bee9257cca64b52584baa384b0ef778b64d58a  bank-of-anthos-cbom.json
+f7990ee8a2622ac278c60420191ce85ce5dd847ba5753926161f1fcd754ebe47  reports/bank-of-anthos-blast-radius-report.pdf
+f83b98618808d6f9437240f6074e395eaefff26cedd0e5c0220e1d079a525371  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics

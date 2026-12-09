@@ -16,7 +16,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:balancereader"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:balancereader"
         },
         {
           "name": "pqc:deployable",
@@ -55,7 +55,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:contacts"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:contacts"
         },
         {
           "name": "pqc:deployable",
@@ -94,7 +94,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:frontend"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:frontend"
         },
         {
           "name": "pqc:deployable",
@@ -133,7 +133,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:ledgermonolith"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:ledgermonolith"
         },
         {
           "name": "pqc:deployable",
@@ -172,7 +172,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:ledgerwriter"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:ledgerwriter"
         },
         {
           "name": "pqc:deployable",
@@ -211,7 +211,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:transactionhistory"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:transactionhistory"
         },
         {
           "name": "pqc:deployable",
@@ -250,7 +250,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#app:bank-of-anthos:userservice"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#app:bank-of-anthos:userservice"
         },
         {
           "name": "pqc:deployable",
@@ -311,7 +311,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#container:eclipse-temurin:17.0.4.1_1-jre-alpine"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#container:eclipse-temurin:17.0.4.1_1-jre-alpine"
         },
         {
           "name": "pqc:finding_id",
@@ -392,7 +392,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#container:postgres:16.15-alpine"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#container:postgres:16.15-alpine"
         },
         {
           "name": "pqc:finding_id",
@@ -463,7 +463,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#container:python:3.14.7-slim"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#container:python:3.14.7-slim"
         },
         {
           "name": "pqc:finding_id",
@@ -551,7 +551,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:algorithm:bcrypt:kdf:-:keyderive"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:algorithm:bcrypt:kdf:-:keyderive"
         },
         {
           "name": "pqc:confidence",
@@ -588,6 +588,10 @@
         {
           "name": "pqc:risk_category",
           "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.python.kdf.bcrypt"
         },
         {
           "name": "pqc:scope",
@@ -648,7 +652,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:algorithm:rs256:signature:4096:sign"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:algorithm:rs256:signature:4096:sign"
         },
         {
           "name": "pqc:confidence",
@@ -685,6 +689,10 @@
         {
           "name": "pqc:risk_category",
           "value": "AUTH_SIGNING_INTEGRITY"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.python.jwt.sign-rsa"
         },
         {
           "name": "pqc:scope",
@@ -775,7 +783,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:algorithm:rs256:signature:4096:verify"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:algorithm:rs256:signature:4096:verify"
         },
         {
           "name": "pqc:confidence",
@@ -840,6 +848,14 @@
         {
           "name": "pqc:risk_category",
           "value": "AUTH_SIGNING_INTEGRITY"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.java.jwt.auth0-rsa"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.python.jwt.verify-rsa"
         },
         {
           "name": "pqc:scope",
@@ -919,7 +935,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:algorithm:rsa:signature:2048:keygen"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:algorithm:rsa:signature:2048:keygen"
         },
         {
           "name": "pqc:confidence",
@@ -956,6 +972,10 @@
         {
           "name": "pqc:risk_category",
           "value": "KEY_MANAGEMENT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "keygen_command"
         },
         {
           "name": "pqc:scope",
@@ -1030,7 +1050,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:algorithm:rsa:signature:4096:other"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:algorithm:rsa:signature:4096:other"
         },
         {
           "name": "pqc:confidence",
@@ -1083,6 +1103,10 @@
         {
           "name": "pqc:risk_category",
           "value": "KEY_MANAGEMENT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.java.jca.asymmetric-key-rsa"
         },
         {
           "name": "pqc:scope",
@@ -1145,7 +1169,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:certificate:bank-of-anthos-cert@bank-of-anthos"
         },
         {
           "name": "pqc:confidence",
@@ -1190,6 +1214,14 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.gke-managed-certificate"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.ingress-managed-certificate-annotation"
         },
         {
           "name": "pqc:scope",
@@ -1240,7 +1272,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:certificate:bank-ssl-certificate@bank-of-anthos"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:certificate:bank-ssl-certificate@bank-of-anthos"
         },
         {
           "name": "pqc:confidence",
@@ -1285,6 +1317,14 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.gke-managed-certificate"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.ingress-managed-certificate-annotation"
         },
         {
           "name": "pqc:scope",
@@ -1341,7 +1381,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:certificate:frontend-tls@bank-of-anthos"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:certificate:frontend-tls@bank-of-anthos"
         },
         {
           "name": "pqc:confidence",
@@ -1396,6 +1436,14 @@
           "value": "TLS_TRANSPORT"
         },
         {
+          "name": "pqc:rule_id",
+          "value": "keygen_command"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.ingress-tls-secret"
+        },
+        {
           "name": "pqc:scope",
           "value": "deployment_overlay"
         },
@@ -1448,7 +1496,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-accounts-db:loopback-sidecar"
         },
         {
           "name": "pqc:confidence",
@@ -1489,6 +1537,10 @@
         {
           "name": "pqc:risk_category",
           "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -1551,7 +1603,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-ledger-db:loopback-sidecar"
         },
         {
           "name": "pqc:confidence",
@@ -1592,6 +1644,10 @@
         {
           "name": "pqc:risk_category",
           "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -1653,7 +1709,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-127.0.0.1-5432-postgresdb:loopback-sidecar"
         },
         {
           "name": "pqc:confidence",
@@ -1690,6 +1746,10 @@
         {
           "name": "pqc:risk_category",
           "value": "INFORMATIONAL"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -1748,7 +1808,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-accounts-db-5432-accounts-db:no-tls-parameter"
         },
         {
           "name": "pqc:confidence",
@@ -1789,6 +1849,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -1851,7 +1915,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-accounts-db-pgpool-5432-accounts-db:no-tls-parameter"
         },
         {
           "name": "pqc:confidence",
@@ -1900,6 +1964,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -1974,7 +2042,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:datastore:postgresql-ledger-db-5432-postgresdb:no-tls-parameter"
         },
         {
           "name": "pqc:confidence",
@@ -2015,6 +2083,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "datastore_connection"
         },
         {
           "name": "pqc:scope",
@@ -2072,7 +2144,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:http-plaintext:istio-gateway"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:http-plaintext:istio-gateway"
         },
         {
           "name": "pqc:confidence",
@@ -2105,6 +2177,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.istio-gateway-plaintext"
         },
         {
           "name": "pqc:scope",
@@ -2179,7 +2255,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:http-plaintext:service-to-service"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:http-plaintext:service-to-service"
         },
         {
           "name": "pqc:confidence",
@@ -2234,6 +2310,10 @@
           "value": "TLS_TRANSPORT"
         },
         {
+          "name": "pqc:rule_id",
+          "value": "pqc.python.tls.plaintext-service-uri"
+        },
+        {
           "name": "pqc:scope",
           "value": "production"
         },
@@ -2281,7 +2361,7 @@
       "properties": [
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:postgresql:tls-disabled"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:postgresql:tls-disabled"
         },
         {
           "name": "pqc:confidence",
@@ -2314,6 +2394,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "tls_config_key"
         },
         {
           "name": "pqc:scope",
@@ -2380,7 +2464,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:tls:bank-of-anthos-ssl-policy"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:tls:bank-of-anthos-ssl-policy"
         },
         {
           "name": "pqc:classically_weak",
@@ -2441,6 +2525,18 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.k8s.gke-frontendconfig-ssl-policy"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "tf_ssl_policy_min_tls"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "tf_ssl_policy_profile"
         },
         {
           "name": "pqc:scope",
@@ -2512,7 +2608,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:tls:ingress:default-frontend-ingress@bank-of-anthos"
         },
         {
           "name": "pqc:confidence",
@@ -2557,6 +2653,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "k8s_ingress"
         },
         {
           "name": "pqc:scope",
@@ -2624,7 +2724,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#crypto:protocol:tls:ingress:default-frontend@bank-of-anthos"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#crypto:protocol:tls:ingress:default-frontend@bank-of-anthos"
         },
         {
           "name": "pqc:confidence",
@@ -2661,6 +2761,10 @@
         {
           "name": "pqc:risk_category",
           "value": "TLS_TRANSPORT"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "k8s_ingress"
         },
         {
           "name": "pqc:scope",
@@ -2946,7 +3050,7 @@
         },
         {
           "name": "pqc:bom_link",
-          "value": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1#key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
+          "value": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1#key:sha256:2f77e281b1e9d2d93add730100a77a6f60a3afbe96a5f58314e43b6dd18c232d"
         },
         {
           "name": "pqc:confidence",
@@ -3205,6 +3309,30 @@
           "value": "KEY_MANAGEMENT"
         },
         {
+          "name": "pqc:rule_id",
+          "value": "k8s_secret_volume_mount"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "key_material_reference"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "key_path_config"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "pqc.python.key.load-key-file-from-env"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "private_key_in_k8s_secret"
+        },
+        {
+          "name": "pqc:rule_id",
+          "value": "public_key_in_k8s_secret"
+        },
+        {
           "name": "pqc:scope",
           "value": "deployment_overlay"
         },
@@ -3293,7 +3421,7 @@
         {
           "comment": "per-repository CBOM repos/bank-of-anthos-cbom.json",
           "type": "bom",
-          "url": "urn:cdx:ef61632c-9d11-5000-8eb8-0728166e53a2/1"
+          "url": "urn:cdx:19ec9602-8e41-5664-9238-b8f642777c03/1"
         },
         {
           "type": "vcs",
@@ -3304,7 +3432,7 @@
       "properties": [
         {
           "name": "pqc:bom_serial",
-          "value": "urn:uuid:ef61632c-9d11-5000-8eb8-0728166e53a2"
+          "value": "urn:uuid:19ec9602-8e41-5664-9238-b8f642777c03"
         },
         {
           "name": "pqc:branch",
@@ -3632,11 +3760,7 @@
     "properties": [
       {
         "name": "pqc:blind_spot",
-        "value": "bank-of-anthos: 26 site(s) take the algorithm or key from a runtime value or a provider (UNKNOWN-DYNAMIC); static analysis cannot name it"
-      },
-      {
-        "name": "pqc:blind_spot",
-        "value": "bank-of-anthos: Semgrep skipped 1 file(s): exceeded_size_limit (by extension: .png 1; by directory: docs/ 1)"
+        "value": "bank-of-anthos: 26 site(s) take the algorithm or key from a runtime value or a provider (UNKNOWN-DYNAMIC); static analysis cannot name it. 3 component(s) are marked unknown for it; 1 more are pending a reviewer's verdict or are resolved to a key fingerprint"
       },
       {
         "name": "pqc:client",
@@ -3700,7 +3824,7 @@
       },
       {
         "name": "pqc:ruleset_sha256",
-        "value": "ea98426f61b798ef41506ba03b7f3b0d9850b5ecc5e863fbedcc71cf57696774"
+        "value": "bb19a450335676f5957bfd54782a06e3ee5ae5bec848f8ef82c2dea23ef14c8f"
       },
       {
         "name": "pqc:scope_findings:deployment_overlay",
@@ -3719,12 +3843,20 @@
         "value": "5"
       },
       {
+        "name": "pqc:skipped_binary_media",
+        "value": "1"
+      },
+      {
         "name": "pqc:spec_compatibility_note",
         "value": "Emitted as CycloneDX 1.6 for broad downstream validator compatibility. The cryptographic assets use the cryptoProperties model that CycloneDX 1.7 and the OWASP Authoritative Guide to CBOM (Second Edition, 21 October 2025) carry forward."
       },
       {
         "name": "pqc:static_limits",
         "value": "static discovery only: keys and certificates issued or mounted at runtime, TLS policy held outside the repository and transitive library defaults are not visible"
+      },
+      {
+        "name": "pqc:verifications_sha256",
+        "value": "54649024c8ae8a7a30d4dfaaaa4455e4e54e4066195897bc2e647d5cfc294943"
       },
       {
         "name": "pqc:workspace_id",
@@ -3736,10 +3868,9 @@
       "components": [
         {
           "bom-ref": "tool:openssl",
-          "description": "Key metadata only (-text_pub / -pubout); private components never printed",
+          "description": "Key metadata only (-text_pub / -pubout); private components never printed. The host build is recorded in run-manifest.json",
           "name": "openssl",
-          "type": "application",
-          "version": "LibreSSL 3.3.6"
+          "type": "application"
         },
         {
           "bom-ref": "tool:pqc-toolkit",
@@ -3780,7 +3911,7 @@
             }
           ],
           "type": "application",
-          "version": "ruleset-ea98426f61b7"
+          "version": "ruleset-bb19a4503356"
         },
         {
           "bom-ref": "tool:semgrep",
@@ -3792,7 +3923,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:7ab7c8f5-cf07-5c31-85d2-89484746221b",
+  "serialNumber": "urn:uuid:a841179d-5453-5be6-977f-3163a8361efd",
   "specVersion": "1.6",
   "version": 1
 }

@@ -2,8 +2,8 @@
 
 An unredacted CycloneDX 1.6 Cryptography Bill of Materials (CBOM) for Google Cloud's open-source
 [`bank-of-anthos`](https://github.com/GoogleCloudPlatform/bank-of-anthos) microservice banking stack,
-with the two reports generated from it: the Cryptographic Blast-Radius Report and the PQC Remediation
-Strategy. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of our Tier 1
+with the pack generated from it: the Cryptographic Blast-Radius Report, the PQC Remediation Strategy, an
+executive brief, an attestation, and the remediation backlog and occurrence list as CSV. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of our Tier 1
 Cryptographic Discovery Audit deliverable. The same figures are on the
 [Sample Audit](https://aldgatecipher.co.uk/sample-audit/) page, with an interactive explorer that
 follows each asset from the system map to the cited line, its CBOM entry and the fix.
@@ -25,21 +25,30 @@ vulnerability disclosure: `bank-of-anthos` is a demonstration application.
 
 | File | Contents |
 |---|---|
-| [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (113 KB) |
-| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (10 pages): where cryptography is shared, what one change reaches, and the reason recorded for each reviewer verdict |
-| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (15 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
+| [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (116 KB) |
+| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (12 pages): where cryptography is shared, what one change reaches, and the reason recorded for each reviewer verdict |
+| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (18 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
+| [`reports/bank-of-anthos-executive-brief.pdf`](reports/bank-of-anthos-executive-brief.pdf) | PQC Executive Brief (2 pages): the post-quantum position, the first 90 days and the decisions for the system owner |
+| [`reports/bank-of-anthos-attestation.pdf`](reports/bank-of-anthos-attestation.pdf) | Assessment Attestation (2 pages): scope, provenance, coverage and handling of source code, with the SHA-256 of each deliverable |
+| [`reports/bank-of-anthos-backlog.csv`](reports/bank-of-anthos-backlog.csv) | The remediation backlog: one row per action and per asset, with its verification command and acceptance criteria |
+| [`reports/bank-of-anthos-occurrences.csv`](reports/bank-of-anthos-occurrences.csv) | Every occurrence: finding ID, asset, queue, file and line |
 | [`validation-report.txt`](validation-report.txt) | The lines of the build's validation output that concern the published CBOM |
-| [`SHA256SUMS.txt`](SHA256SUMS.txt) | SHA-256 checksums of the CBOM and both reports |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | SHA-256 checksums of the CBOM and the six files under `reports/` |
 | [`LICENSE`](LICENSE) | Creative Commons Attribution 4.0 International |
 
-Both reports are generated from the CBOM by code: every figure, commit and finding ID in them is read
-from the inventory, and each cites the CBOM by its SHA-256. The CBOM and the reports are
+Every document is generated from the CBOM by code: every figure, commit and finding ID in them is read
+from the inventory, and each PDF cites the CBOM by its SHA-256. Supplier statement-of-intent drafts are
+produced for client engagements and are not part of this public reference set. The files are
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-a431c232df141ae942bda5cd87bee9257cca64b52584baa384b0ef778b64d58a  bank-of-anthos-cbom.json
-f7990ee8a2622ac278c60420191ce85ce5dd847ba5753926161f1fcd754ebe47  reports/bank-of-anthos-blast-radius-report.pdf
-f83b98618808d6f9437240f6074e395eaefff26cedd0e5c0220e1d079a525371  reports/bank-of-anthos-remediation-strategy.pdf
+535647f6fe477f5fca545aa3c2545bf0acbda06cc25879c8bbcefc5d095954d4  bank-of-anthos-cbom.json
+681c5eab4161797020c329d3ed4b22f6dd7e5484628c49f3f25547ff47641581  reports/bank-of-anthos-attestation.pdf
+c1bff268087fa95ac65f5a251b05af685f890256692a03dbdb5b235b84a5f850  reports/bank-of-anthos-backlog.csv
+22b68cdd7a0c817e80922b2c217ac88c483ae66ce1f346f8cdc5aca7d41419dc  reports/bank-of-anthos-blast-radius-report.pdf
+482ecf724e55994e0e228c8f53dfc73b6e8a07c6e4b38ffbae35b01206a1e0a5  reports/bank-of-anthos-executive-brief.pdf
+3d529ede3ec42dada01be18ce5c8cdf93e63e64333e120bac40d20cd4e7dac10  reports/bank-of-anthos-occurrences.csv
+72ca7d232dd177f9161f8989e3a005e9000da160882fe3b0a2a0ed393ea2eb91  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics
@@ -116,7 +125,7 @@ Check the checksums:
 sha256sum -c SHA256SUMS.txt          # macOS: shasum -a 256 -c SHA256SUMS.txt
 ```
 
-The SHA-256 of `bank-of-anthos-cbom.json` is also printed on the cover of both reports.
+The SHA-256 of `bank-of-anthos-cbom.json` is also printed in each PDF.
 
 Validate against the CycloneDX 1.6 schema with
 [`check-jsonschema`](https://github.com/python-jsonschema/check-jsonschema), which fetches the official
@@ -138,7 +147,7 @@ cyclonedx validate --input-file bank-of-anthos-cbom.json \
 
 ## Licence and attribution
 
-The CBOM, the two reports, the validation report and this README are © 2026 Aldgate Cipher, licensed
+The CBOM, the reports, the CSV files, the validation report and this README are © 2026 Aldgate Cipher, licensed
 under [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0).
 
 `bank-of-anthos` itself is © Google LLC, licensed under the

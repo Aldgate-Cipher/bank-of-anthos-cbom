@@ -42,13 +42,13 @@ produced for client engagements and are not part of this public reference set. T
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-2b28a9e2379230956bb3227223107428f010c4eb2ceebcfabb39e02c2f8cad02  bank-of-anthos-cbom.json
-21f0a88f1b57b5cbe95d76f7dc30af1b500d23d884688e345ec756fcb3d0637a  reports/bank-of-anthos-attestation.pdf
+55641eb1d982ff8c7b73bc5d6350baf8887501d690768e7eeb8c72dc8c6974ee  bank-of-anthos-cbom.json
+98c80e6b43f716e5d3d5559d9ed173c1862f9cf719cc57bf0b2d92d3c9821a74  reports/bank-of-anthos-attestation.pdf
 eebf153dedf47cc52c97da98fa9b69cbe419c072097f702ace1f237742daf9e7  reports/bank-of-anthos-backlog.csv
-042f4de71ecab075d804213174b88e6be56481f5f03faafb37add7c8a5a65b9f  reports/bank-of-anthos-blast-radius-report.pdf
-148db12201a4554dfd9da49ab850fb75cdf3084b67cb6295a642f2bac33451af  reports/bank-of-anthos-executive-brief.pdf
+b627e571f3d483ec43a469dccc2681aabfcd8218c22a570ed0cf8947f9f20042  reports/bank-of-anthos-blast-radius-report.pdf
+8119a064a8bc03dcbd3612839bd68b6fa5395b4b2c3c768da6b2cfbf72cd2655  reports/bank-of-anthos-executive-brief.pdf
 c58ce01c1507e746eab8935ca93aa31a408a4d82fc3fddb4482b2dc7ee1980d8  reports/bank-of-anthos-occurrences.csv
-6c3129ee6b13ca0cfeca6cad4d43a8ae137a63ec7328796d0f8c17b07fc667a5  reports/bank-of-anthos-remediation-strategy.pdf
+8c8273744cc86da7f8686eb74dc1e9d4890db036ad48fc39e234645d92c87e3a  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics

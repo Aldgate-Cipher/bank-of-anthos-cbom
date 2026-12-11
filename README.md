@@ -1,6 +1,6 @@
 # Bank of Anthos: reference post-quantum cryptographic audit
 
-An unredacted CycloneDX 1.6 Cryptography Bill of Materials (CBOM) for Google Cloud's open-source
+A CycloneDX 1.6 Cryptography Bill of Materials (CBOM), secret values masked, for Google Cloud's open-source
 [`bank-of-anthos`](https://github.com/GoogleCloudPlatform/bank-of-anthos) microservice banking stack,
 with the pack generated from it: the Cryptographic Blast-Radius Report, the PQC Remediation Strategy, an
 executive brief, an attestation, and the remediation backlog and occurrence list as CSV. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of our Tier 1

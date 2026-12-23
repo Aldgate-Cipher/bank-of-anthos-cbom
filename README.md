@@ -3,8 +3,8 @@
 A CycloneDX 1.6 Cryptography Bill of Materials (CBOM), secret values masked, for Google Cloud's open-source
 [`bank-of-anthos`](https://github.com/GoogleCloudPlatform/bank-of-anthos) microservice banking stack,
 with the pack generated from it: the Cryptographic Blast-Radius Report, the PQC Remediation Strategy, an
-executive brief, an attestation, and the remediation backlog and occurrence list as CSV. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of our Tier 1
-Cryptographic Discovery Audit deliverable. The same figures are on the
+executive brief, an attestation, and the remediation backlog and occurrence list as CSV. Published by [Aldgate Cipher](https://aldgatecipher.co.uk) as an example of what our
+audit delivers. The same figures are on the
 [Sample Audit](https://aldgatecipher.co.uk/sample-audit/) page, with an interactive explorer that
 follows each asset from the system map to the cited line, its CBOM entry and the fix.
 
@@ -27,7 +27,7 @@ vulnerability disclosure: `bank-of-anthos` is a demonstration application.
 |---|---|
 | [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (117 KB) |
 | [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (11 pages): where cryptography is shared, what one change reaches, and the reason recorded for each reviewer verdict |
-| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (18 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
+| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (19 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
 | [`reports/bank-of-anthos-executive-brief.pdf`](reports/bank-of-anthos-executive-brief.pdf) | PQC Executive Brief (2 pages): the post-quantum position, the first 90 days and the decisions for the system owner |
 | [`reports/bank-of-anthos-attestation.pdf`](reports/bank-of-anthos-attestation.pdf) | Assessment Attestation (2 pages): scope, provenance, coverage and handling of source code, with the SHA-256 of each deliverable |
 | [`reports/bank-of-anthos-backlog.csv`](reports/bank-of-anthos-backlog.csv) | The remediation backlog: one row per action and per asset, with its verification command and acceptance criteria |
@@ -42,13 +42,13 @@ produced for client engagements and are not part of this public reference set. T
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-55641eb1d982ff8c7b73bc5d6350baf8887501d690768e7eeb8c72dc8c6974ee  bank-of-anthos-cbom.json
-98c80e6b43f716e5d3d5559d9ed173c1862f9cf719cc57bf0b2d92d3c9821a74  reports/bank-of-anthos-attestation.pdf
-eebf153dedf47cc52c97da98fa9b69cbe419c072097f702ace1f237742daf9e7  reports/bank-of-anthos-backlog.csv
-b627e571f3d483ec43a469dccc2681aabfcd8218c22a570ed0cf8947f9f20042  reports/bank-of-anthos-blast-radius-report.pdf
-8119a064a8bc03dcbd3612839bd68b6fa5395b4b2c3c768da6b2cfbf72cd2655  reports/bank-of-anthos-executive-brief.pdf
-c58ce01c1507e746eab8935ca93aa31a408a4d82fc3fddb4482b2dc7ee1980d8  reports/bank-of-anthos-occurrences.csv
-8c8273744cc86da7f8686eb74dc1e9d4890db036ad48fc39e234645d92c87e3a  reports/bank-of-anthos-remediation-strategy.pdf
+8d033b89f4f23af138131b7a8999ede0a320316b639f91f6f48102518f428fcf  bank-of-anthos-cbom.json
+a50ca04bd21c37fa013465ee6092cd29819d5aa4e86e99fe3b004d634447c431  reports/bank-of-anthos-attestation.pdf
+72e6ec824408b4cc139f3d88cdd732b7b388217f14150ae08c35e91d5df110a1  reports/bank-of-anthos-backlog.csv
+e1fa428c61502950467c58d26fc04a062ae54fbf2806d945d123db306ce11bd5  reports/bank-of-anthos-blast-radius-report.pdf
+91c0c24d76e2d7d937365aa5336e330e161f58ce64b7e9cc4311434cfecd9d1c  reports/bank-of-anthos-executive-brief.pdf
+55641ab15d9ebc235b61db1934bb19175eb543e9ba7933a8b57c4e97af4b8747  reports/bank-of-anthos-occurrences.csv
+bf8b43eafcb9850d2348dd09a2c9ecc2212db2437f5ca6ee940f546eaf58ea60  reports/bank-of-anthos-remediation-strategy.pdf
 ```
 
 ## Key metrics
@@ -96,7 +96,7 @@ images and the 4 that are not a cryptographic asset.
 | Finding | Evidence in the target | Why it matters |
 |---|---|---|
 | The edge still accepts TLS 1.0 | `iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:220-221` sets `profile = "COMPATIBLE"` and `min_tls_version = "TLS_1_0"`. `src/frontend/k8s/overlays/production/frontend-config.yaml:19` applies the policy | Traffic at the edge can still negotiate TLS 1.0, which has no hybrid key exchange, so it can be recorded today and decrypted later |
-| RS256 as a literal in every verifier | `JWTVerifierGenerator.java` in `balancereader`, `ledgerwriter`, `transactionhistory` and `ledgermonolith`, plus the Python verifiers in `contacts` and `frontend`. Signed in `src/accounts/userservice/userservice.py:200` | There is no `kid` and no JWKS, so changing the algorithm means deploying seven services at once |
+| RS256 as a literal in every verifier | `JWTVerifierGenerator.java` in `balancereader`, `ledgerwriter`, `transactionhistory` and `ledgermonolith`, plus the Python verifiers in `contacts` and `frontend`. Signed in `src/accounts/userservice/userservice.py:200` | No `kid` and no JWKS reference was found in the repository, so changing the algorithm means deploying seven services at once |
 | One signing key, three copies | `extras/jwt/jwt-secret.yaml:23`, `extras/cloudsql/kubernetes-manifests/jwt-secret.yaml:23` and `iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml:23` | The three manifests return the same public-key fingerprint, so the copies are one CBOM asset, shared across seven services: one rotation, and that many places to change |
 | Service-to-service calls in plain HTTP | `src/frontend/frontend.py:662-672` | No transport encryption between services to upgrade to hybrid key exchange later |
 

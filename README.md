@@ -26,7 +26,7 @@ vulnerability disclosure: `bank-of-anthos` is a demonstration application.
 | File | Contents |
 |---|---|
 | [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (117 KB) |
-| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (11 pages): where cryptography is shared, what one change reaches, and the reason recorded for each reviewer verdict |
+| [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (11 pages): where cryptography is shared, what one change reaches, and the reason recorded for each verdict |
 | [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (19 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
 | [`reports/bank-of-anthos-executive-brief.pdf`](reports/bank-of-anthos-executive-brief.pdf) | PQC Executive Brief (2 pages): the post-quantum position, the first 90 days and the decisions for the system owner |
 | [`reports/bank-of-anthos-attestation.pdf`](reports/bank-of-anthos-attestation.pdf) | Assessment Attestation (2 pages): scope, provenance, coverage and handling of source code, with the SHA-256 of each deliverable |
@@ -62,7 +62,7 @@ bf8b43eafcb9850d2348dd09a2c9ecc2212db2437f5ca6ee940f546eaf58ea60  reports/bank-o
 | Production findings on container base images | 10 |
 | Production findings that are not a cryptographic asset (3 static credentials, 1 token decode that verifies nothing) | 4 |
 | Verified automatically by a high-confidence rule | 83 |
-| Confirmed by a reviewer's verdict; the reason for each is in Appendix A of the Blast-Radius Report | 27 |
+| Settled by a recorded verdict, which no person has reviewed yet; the reason for each is in Appendix A of the Blast-Radius Report | 27 |
 | Awaiting review | 0 |
 
 | CBOM content | Count |

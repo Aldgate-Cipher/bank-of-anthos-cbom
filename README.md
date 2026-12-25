@@ -43,9 +43,9 @@ byte-identical to the downloads on the Sample Audit page:
 
 ```
 8d033b89f4f23af138131b7a8999ede0a320316b639f91f6f48102518f428fcf  bank-of-anthos-cbom.json
-a50ca04bd21c37fa013465ee6092cd29819d5aa4e86e99fe3b004d634447c431  reports/bank-of-anthos-attestation.pdf
+47be21cf190e5088a93478c372b9733af8e1853a7507d0e74d01ba858f805c30  reports/bank-of-anthos-attestation.pdf
 72e6ec824408b4cc139f3d88cdd732b7b388217f14150ae08c35e91d5df110a1  reports/bank-of-anthos-backlog.csv
-e1fa428c61502950467c58d26fc04a062ae54fbf2806d945d123db306ce11bd5  reports/bank-of-anthos-blast-radius-report.pdf
+55ebe4747edb7829c0f039ac8a145a52d63366d1822a8d9842e8024bdb6ef9a1  reports/bank-of-anthos-blast-radius-report.pdf
 91c0c24d76e2d7d937365aa5336e330e161f58ce64b7e9cc4311434cfecd9d1c  reports/bank-of-anthos-executive-brief.pdf
 55641ab15d9ebc235b61db1934bb19175eb543e9ba7933a8b57c4e97af4b8747  reports/bank-of-anthos-occurrences.csv
 bf8b43eafcb9850d2348dd09a2c9ecc2212db2437f5ca6ee940f546eaf58ea60  reports/bank-of-anthos-remediation-strategy.pdf

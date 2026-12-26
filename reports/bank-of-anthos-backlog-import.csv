@@ -1,0 +1,1524 @@
+Issue Id,Issue Type,Summary,Description,Priority,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Start Hint,Due Hint,Parent
+1,Epic,"[H1-01] Remove the committed private key from the repository, rotate it and load the replacement from a secret manager","From the cryptography assessment, item H1-01.
+
+Read before you start: Remediation Strategy, ""Safe order for a key that signs or checks tokens""
+
+Severity: high
+
+Queue: Queue 2
+
+Target: no key material in source control
+
+How to check:
+{noformat}
+git grep -lE 'BEGIN ([A-Z]+ )?PRIVATE KEY|LS0tLS1CRUdJTi(BQUklW|BSU0EgUFJJ|BFQyBQUk|BPUEVOU1|BFTkNSWV|BEU0EgUFJJ)|PuTTY-User-Key-File|UFJJVkFURSBLRV|BSSVZBVEUgS0VZ|QUklWQVRFIEtFW' -- 'extras/cloudsql/kubernetes-manifests/jwt-secret.yaml' 'extras/jwt/jwt-secret.yaml' 'iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml'
+{noformat}
+
+Done when:
+1. The command prints nothing: no tracked file it names holds a private key any longer
+2. A token or certificate made with the old key is refused
+3. Each replacement key was created after the old one was treated as exposed, and is loaded from a secret manager
+4. The retired public keys are absent from every JWKS and trust store
+5. No place still applies, copies or names the removed file. At the assessed commit these did: Makefile:52, README.md:82, extras/asm-multicluster/README.md:75, extras/asm-multicluster/README.md:86, extras/tls-ip-selfsigned/setup.sh:37, iac/acm-multienv-cicd-anthos-autopilot/base/kustomization.yaml:19, src/ledgermonolith/README.md:212, src/ledgermonolith/init/install-script.sh:145, src/ledgermonolith/scripts/build-artifacts.sh:53
+6. The commands that take the file from another address are changed at that address, because removing this copy does not change them: iac/tf-anthos-gke/boa.tf:24, iac/tf-anthos-gke/boa.tf:25
+
+Where:
+{noformat}
+Makefile:52
+extras/cloudsql/kubernetes-manifests/balance-reader.yaml:107
+extras/cloudsql/kubernetes-manifests/config.yaml:21
+extras/cloudsql/kubernetes-manifests/contacts.yaml:85
+extras/cloudsql/kubernetes-manifests/frontend.yaml:117
+and 46 more in the occurrences CSV
+{noformat}
+
+Effort: L
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-00ac6b0b PQC-022d710a PQC-03cb0e78 PQC-049d05db PQC-0c46cff2 PQC-0d503160 PQC-10346ddf PQC-110a8465 PQC-12a62b42 PQC-1425c532 PQC-1502e5e4 PQC-157d2602 PQC-2268cca4 PQC-2f6b84f6 PQC-3a3d4b63 PQC-3e923108 PQC-55ef6598 PQC-653f38ba PQC-6636906f PQC-685f9506 and 31 more in the backlog CSV",Highest,pqc,H1-01,severity-high,queue-2,,,,,Within 30 days,Immediate (Horizon 1); PQC by 2035,
+2,Epic,"[H1-02] Replace the passwords, tokens and connection strings that are written in the repository, and read each from a secret store","From the cryptography assessment, item H1-02.
+
+Read before you start: Remediation Strategy, ""Safe order for a password, token or connection string written in the repository""
+
+Severity: high
+
+Target: no password, token or connection string in source control, and each one that was there is refused
+
+How to check:
+{noformat}
+git grep -nE '(^|[^A-Za-z0-9_])(--password|DEMO_LOGIN_PASSWORD|POSTGRES_PASSWORD|SPRING_DATASOURCE_PASSWORD|password|user_password)([^A-Za-z0-9_]|$)|://[^/@ ]*:[^/@ ]*@' -- 'extras/cloudsql/create_cloudsql_instance.sh' 'extras/cloudsql/kubernetes-manifests/config.yaml' 'extras/postgres-hpa/helm-postgres-ha/values.yaml' 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'iac/acm-multienv-cicd-anthos-autopilot/base/config.yaml' 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf' 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf' 'kubernetes-manifests/accounts-db.yaml' 'kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' 'src/components/cloud-sql/accounts-db.yaml' 'src/components/cloud-sql/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' 'src/ledgermonolith/config.yaml' 'src/ledgermonolith/init/ledgermonolith.env' | cut -d: -f1,2
+{noformat}
+
+Done when:
+1. Each line the command points at holds no value, or takes it from somewhere else: a secret store, a reference, or a variable with no default. The command prints the file and the line, never the value
+2. A sign-in with each old value is refused by the system that accepted it
+3. Every client that used an old value has signed in with its new one since the old one was withdrawn
+4. Each environment has values of its own, and none of them is a value that was in the repository
+5. A new installation from the repository starts with the values its secret store gives it
+
+Where:
+{noformat}
+extras/cloudsql/create_cloudsql_instance.sh:35
+extras/cloudsql/kubernetes-manifests/config.yaml:42
+extras/cloudsql/kubernetes-manifests/config.yaml:52
+extras/cloudsql/kubernetes-manifests/config.yaml:63
+extras/cloudsql/kubernetes-manifests/config.yaml:67
+extras/postgres-hpa/helm-postgres-ha/values.yaml:22
+extras/postgres-hpa/kubernetes-manifests/config.yaml:43
+extras/postgres-hpa/kubernetes-manifests/config.yaml:54
+extras/postgres-hpa/kubernetes-manifests/config.yaml:55
+extras/postgres-hpa/kubernetes-manifests/config.yaml:66
+extras/postgres-hpa/kubernetes-manifests/config.yaml:69
+iac/acm-multienv-cicd-anthos-autopilot/base/config.yaml:42
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:105
+iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf:105
+kubernetes-manifests/accounts-db.yaml:17
+kubernetes-manifests/accounts-db.yaml:19
+kubernetes-manifests/config.yaml:42
+kubernetes-manifests/ledger-db.yaml:18
+kubernetes-manifests/ledger-db.yaml:20
+src/accounts/accounts-db/k8s/base/config.yaml:24
+src/accounts/accounts-db/k8s/base/config.yaml:25
+src/components/cloud-sql/accounts-db.yaml:21
+src/components/cloud-sql/accounts-db.yaml:22
+src/components/cloud-sql/ledger-db.yaml:21
+src/components/cloud-sql/ledger-db.yaml:24
+src/ledger/ledger-db/k8s/base/config.yaml:24
+src/ledger/ledger-db/k8s/base/config.yaml:27
+src/ledgermonolith/config.yaml:45
+src/ledgermonolith/init/ledgermonolith.env:11
+src/ledgermonolith/init/ledgermonolith.env:8
+{noformat}
+
+Effort: L
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos",Highest,pqc,H1-02,severity-high,,,,,,Within 30 days,,
+3,Epic,"[H1-03] Serve the unencrypted HTTP listeners over HTTPS, and redirect HTTP to HTTPS","From the cryptography assessment, item H1-03.
+
+Read before you start: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: HTTPS with TLS 1.3 and hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/frontend-service.yaml:31
+extras/asm-multicluster/services-all.yaml:68
+extras/cloudsql/kubernetes-manifests/frontend.yaml:133
+kubernetes-manifests/frontend.yaml:27
+src/frontend/k8s/base/frontend.yaml:134
+and 5 more in the occurrences CSV
+{noformat}
+
+Effort: M
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-0d4fa467 PQC-1fe0d946 PQC-21912a38 PQC-2382d69b PQC-6b4945a9 PQC-7464b13e PQC-866cc33b PQC-b99270f3 PQC-b9bfdfe6 PQC-d9b2d3b5",Highest,pqc,H1-03,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,
+4,Epic,"[H1-04] Move the clients to TLS, then require it wherever a setting accepts connections without it","From the cryptography assessment, item H1-04.
+
+Read before you start: Remediation Strategy, ""Safe order for a database link"" and ""Safe order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: a connection without TLS is refused
+
+How to check:
+{noformat}
+git grep -n -A1 -E '""cloudsql_production""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf'
+git grep -n -A1 -E '""cloudsql_staging""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf'
+git grep -n -F -e 'host' -- 'src/ledgermonolith/init/install-script.sh'
+git grep -nE -A8 'gcloud .*sql instances (create|patch)' -- 'extras/cloudsql/create_cloudsql_instance.sh'
+{noformat}
+
+Done when:
+1. Each setting the command prints requires TLS. A database block it prints with no such setting beside it is still open
+2. Before the change, each client of that server has been shown to use TLS: one that does not stops working
+3. The server refuses a connection attempted without TLS
+4. No access rule the command prints asks for a password with password or md5: each uses scram-sha-256, and each user it covers has signed in since
+
+Where:
+{noformat}
+extras/cloudsql/create_cloudsql_instance.sh:25
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:77
+iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf:77
+src/ledgermonolith/init/install-script.sh:57
+{noformat}
+
+Effort: M
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-16842e75 PQC-6212c4c5 PQC-780ded4c PQC-95ebd1fd",Highest,pqc,H1-04,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,
+5,Epic,"[H1-05] Encrypt the calls between services: whoever is on the network path reads what each one carries, a password or token included where there is one","From the cryptography assessment, item H1-05.
+
+Read before you start: Remediation Strategy, ""Safe order for mutual TLS in a service mesh"" and ""Where a service mesh requires TLS""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: use HTTPS on both sides of the link. Where both ends run in one service mesh, mutual TLS in STRICT mode does it too; for a far end outside it, only HTTPS does
+
+How to check:
+{noformat}
+git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java'
+{noformat}
+
+Done when:
+1. No address the command prints sends a request to another service over HTTP. Two kinds are not counted: a cloud metadata server, which answers over HTTP only, and a link between two services of a mesh whose receiving side is set to STRICT
+2. The receiving service refuses a request that comes without TLS
+
+Where:
+{noformat}
+src/frontend/frontend.py:662
+src/frontend/frontend.py:664
+src/frontend/frontend.py:666
+src/frontend/frontend.py:668
+src/frontend/frontend.py:670
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: M
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-0dc84122 PQC-36b7e3b2 PQC-609d75a7 PQC-79895134 PQC-90b2c45b PQC-a6ffc90c PQC-c2104625",High,pqc,H1-05,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,
+6,Epic,"[H1-06] Require TLS, with certificate checks, on the datastore links","From the cryptography assessment, item H1-06.
+
+Read before you start: Remediation Strategy, ""Safe order for a database link""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS with sslmode=verify-full
+
+How to check:
+{noformat}
+git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+{noformat}
+
+Done when:
+1. Each connection the command prints carries TLS with sslmode=verify-full
+2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+3. The server refuses a connection attempted without TLS
+
+Where:
+{noformat}
+kubernetes-manifests/accounts-db.yaml:17
+src/accounts/accounts-db/k8s/base/config.yaml:25
+extras/postgres-hpa/kubernetes-manifests/config.yaml:55
+extras/postgres-hpa/kubernetes-manifests/config.yaml:67
+kubernetes-manifests/ledger-db.yaml:21
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: L
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-4702531a PQC-473fc413 PQC-608a11cb PQC-98391d20 PQC-cbef5e0d PQC-da43ec0e PQC-dc58b1dd",High,pqc,H1-06,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,
+7,Epic,"[H1-07] Raise the minimum TLS version: disable TLS 1.0 and TLS 1.1 on these policies; attach an SSL policy to the 3 Ingresses that have none, because Google Cloud's default there accepts TLS 1.0. A33 takes its minimum from A28: raise it...","From the cryptography assessment, item H1-07.
+
+Read before you start: Remediation Strategy, ""Safe order for raising the minimum TLS version""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.2 as the floor now, TLS 1.3 as the target
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:220
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:221
+src/frontend/k8s/overlays/production/frontend-config.yaml:19
+extras/cloudsql-multicluster/multicluster-ingress-https.template:24
+extras/tls-domain-managedcerts/managed-certificates.yaml:37
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: M
+
+Depends on: Supplier + Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-69c53ae9 PQC-70f55f59 PQC-86993823 PQC-b3e022c6 PQC-cc72303d PQC-d32046b5 PQC-ecf3737b",High,pqc,H1-07,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,
+8,Epic,[H1-08] Confirm that these inbound listeners use the hybrid key exchange their provider now has on by default,"From the cryptography assessment, item H1-08.
+
+Read before you start: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+openssl s_client -connect <host>:443 -tls1_3 -groups X25519MLKEM768 </dev/null 2>&1 | grep -E 'Cipher is|Negotiated TLS1.3 group'
+{noformat}
+
+Done when:
+1. On each inbound listener, first in staging and then in production, the command prints Negotiated TLS1.3 group: X25519MLKEM768. Use OpenSSL 3.5 or later: the openssl that comes with macOS is LibreSSL and cannot show it
+2. No TLS policy attached to these listeners puts the hybrid key exchange off: the table of provider settings names the setting
+
+Where:
+{noformat}
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:220
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:221
+src/frontend/k8s/overlays/production/frontend-config.yaml:19
+extras/cloudsql-multicluster/multicluster-ingress-https.template:24
+extras/tls-domain-managedcerts/managed-certificates.yaml:37
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: M
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-69c53ae9 PQC-70f55f59 PQC-86993823 PQC-b3e022c6 PQC-cc72303d PQC-d32046b5 PQC-ecf3737b",High,pqc,H1-08,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,
+9,Epic,"[H2-01] Publish verification keys through JWKS with kid, or move signing into a KMS, and rehearse one rotation end to end","From the cryptography assessment, item H2-01.
+
+Severity: high
+
+Queue: Queue 2
+
+Target: an algorithm change becomes a key rotation
+
+How to check:
+{noformat}
+curl -fsS <jwks-uri> | jq '[.keys[] | {kid, alg, use}]'
+{noformat}
+
+Done when:
+1. <jwks-uri> is the jwks_uri in the metadata document of the server that signs (/.well-known/openid-configuration or /.well-known/oauth-authorization-server). A framework can publish one by default, so look there before building one
+2. The JWKS serves two kid values during a rehearsed rotation, and the same kid after a restart
+3. No token was signed with the new key until every consuming service had it: the new kid was in the JWKS for longer than any of them keeps its copy
+4. Tokens signed by the new key verify in every consuming service without a deployment
+5. The retired kid is removed after the maximum token lifetime has elapsed
+6. No private signing key or keystore remains in source control
+
+Where:
+{noformat}
+src/accounts/userservice/userservice.py:200
+src/accounts/contacts/contacts.py:77
+src/accounts/contacts/contacts.py:112
+src/frontend/frontend.py:629
+src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java:61
+and 54 more in the occurrences CSV
+{noformat}
+
+Effort: L
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-00ac6b0b PQC-022d710a PQC-03cb0e78 PQC-049d05db PQC-0c46cff2 PQC-0d503160 PQC-10346ddf PQC-110a8465 PQC-12a62b42 PQC-1425c532 PQC-1502e5e4 PQC-157d2602 PQC-2268cca4 PQC-2615344e PQC-2f6b84f6 PQC-3a3d4b63 PQC-3a65334e PQC-3e923108 PQC-46aa97b5 PQC-55ef6598 and 39 more in the backlog CSV",Medium,pqc,H2-01,severity-high,queue-2,,,,,In days 30 to 90,2035,
+10,Epic,"[H2-02] Add the drift gate to the pull requests of every repository, set to warn at first","From the cryptography assessment, item H2-02.
+
+Target: a listed cryptographic pattern on an added line is reported in review, before it merges
+
+How to check:
+{noformat}
+python3 ci-drift-gate/pqc_pr_guard.py --base origin/main --head HEAD --rules ci-drift-gate/pqc-pr-guard.yaml --policy ci-drift-gate/policy.json
+{noformat}
+
+Done when:
+1. Set to warn, the gate reports a test pull request that adds a committed key or a disabled certificate check, and the job passes
+2. Set to enforce, the same pull request fails unless an approved exception covers it
+3. The gate passes a pull request that changes no cryptography
+4. The gate inspects added lines only, so existing findings do not fail a build
+
+Effort: S
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos",Medium,pqc,H2-02,,,,,,,In days 30 to 90,,
+11,Epic,[H2-03] Record the algorithm of every asset chosen at runtime or by a provider,"From the cryptography assessment, item H2-03.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: All dynamic and provider-delegated cryptographic sites resolved to explicit algorithms and key parameters in the CBOM.
+
+How to check:
+{noformat}
+jq '[.compositions[] | select(.aggregate==""unknown"") | .assemblies[]] | length' bank-of-anthos-cbom.json
+{noformat}
+
+Done when:
+1. The command returns 0 after the re-run, or the Runtime Evidence Report records the algorithm and key size of each asset it still counts. A re-run cannot learn a key that only the running system or a provider holds
+2. Each of the 3 runtime-resolved assets (5 call sites) has its algorithm and key size recorded in the CBOM or in that report
+3. Each resolved asset sits in Queue 1, 2 or 3
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/setup.sh:27
+src/frontend/k8s/overlays/production/frontend-ingress.yaml:20
+src/frontend/k8s/overlays/production/managed-certificate.yaml:15
+extras/tls-domain-managedcerts/managed-certificates.yaml:16
+extras/tls-domain-managedcerts/managed-certificates.yaml:42
+{noformat}
+
+Effort: M
+
+Depends on: Runtime check
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-007f1471 PQC-6bb675a3 PQC-6c839fbe PQC-d8bc5c32 PQC-e2190ef9",Medium,pqc,H2-03,severity-medium,queue-2,,,,,In days 30 to 90,2035,
+12,Epic,"[H2-04] Confirm the TLS posture of each runtime sidecar proxy these connections are handed to (gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0-alpine, gcr.io/cloudsql-docker/gce-proxy:1.37.10), by a runtime check and the supplier's sta...","From the cryptography assessment, item H2-04.
+
+Severity: low
+
+Queue: Delegated
+
+Target: no connection is counted as encrypted on the strength of a loopback address
+
+How to check:
+{noformat}
+kubectl get pods -n <ns> -o jsonpath=""{range .items[*]}{.metadata.name}{': '}{.spec['initContainers','containers'][*].image}{'\n'}{end}""
+{noformat}
+
+Done when:
+1. Each sidecar image and version is recorded, also where it is an init container or was added to the pod by an injector
+2. The sidecar's upstream connection negotiates TLS 1.3 with certificate verification, as its log or its configuration dump shows
+3. The proxy supplier's post-quantum statement is logged in the supplier register
+
+Where:
+{noformat}
+extras/cloudsql/kubernetes-manifests/config.yaml:52
+src/components/cloud-sql/accounts-db.yaml:22
+extras/cloudsql/kubernetes-manifests/config.yaml:65
+src/components/cloud-sql/ledger-db.yaml:22
+{noformat}
+
+Effort: L
+
+Depends on: Runtime check
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-46cd0419 PQC-7a14d68d PQC-85b1f847 PQC-9fc922d8",Medium,pqc,H2-04,severity-low,delegated,,,,,In days 30 to 90,not yet known: a check decides,
+13,Epic,[H2-05] Confirm on each server what listens at the loopback address these connections use,"From the cryptography assessment, item H2-05.
+
+Severity: low
+
+Queue: Unresolved
+
+Target: the program that listens is recorded; a proxy among them has its own TLS posture recorded
+
+How to check:
+{noformat}
+# As root on the server, or in the pod: the program that listens at the address and port of each connection.
+# In a pod, a line with no program name means that another container of the pod listens there: a sidecar proxy, most often
+ss -ltnp
+{noformat}
+
+Done when:
+1. For each connection, the program that listens at its address and port is recorded
+2. Where that program is the server itself, the record says that nothing crosses the network, and the asset is closed
+3. Where it is a proxy, its own connection negotiates TLS 1.3 with certificate checks, as its log or its configuration shows
+
+Where:
+{noformat}
+src/ledgermonolith/init/ledgermonolith.env:9
+{noformat}
+
+Effort: S
+
+Depends on: Internal
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-a0df6477",Medium,pqc,H2-05,severity-low,unresolved,,,,,In days 30 to 90,not yet known: a check decides,
+14,Task,"[A02] Command that signs or checks (data, a certificate or a certificate request), algorithm set by its key in extras/tls-ip-selfsigned/setup.sh","From the cryptography assessment, item A02.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: a post-quantum signature (SLH-DSA, FIPS 205, for long-lived releases; ML-DSA, FIPS 204, otherwise) once the signing tool offers it; until then keep the current algorithm and record who verifies the signature. A certificate, or a request for one, takes its algorithm from its key and changes when the key does
+
+How to check:
+{noformat}
+jq '[.compositions[] | select(.aggregate==""unknown"") | .assemblies[]] | length' bank-of-anthos-cbom.json
+{noformat}
+
+Done when:
+1. The command returns 0 after the re-run, or the Runtime Evidence Report records the algorithm and key size of each asset it still counts. A re-run cannot learn a key that only the running system or a provider holds
+2. Each of the 3 runtime-resolved assets (5 call sites) has its algorithm and key size recorded in the CBOM or in that report
+3. Each resolved asset sits in Queue 1, 2 or 3
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/setup.sh:27
+{noformat}
+
+Effort: M, for the whole of H2-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-d8bc5c32",Medium,pqc,A02,severity-medium,queue-2,,,,,In days 30 to 90,2035; discovery still open,11
+15,Task,[A03] RS256 (JWT signing),"From the cryptography assessment, item A03.
+
+Severity: high
+
+Queue: Queue 2
+
+Target: ML-DSA-65 (FIPS 204, RFC 9964)
+
+How to check:
+{noformat}
+curl -fsS <jwks-uri> | jq '[.keys[] | {kid, alg, use}]'
+{noformat}
+
+Done when:
+1. <jwks-uri> is the jwks_uri in the metadata document of the server that signs (/.well-known/openid-configuration or /.well-known/oauth-authorization-server). A framework can publish one by default, so look there before building one
+2. The JWKS serves two kid values during a rehearsed rotation, and the same kid after a restart
+3. No token was signed with the new key until every consuming service had it: the new kid was in the JWKS for longer than any of them keeps its copy
+4. Tokens signed by the new key verify in every consuming service without a deployment
+5. The retired kid is removed after the maximum token lifetime has elapsed
+6. No private signing key or keystore remains in source control
+
+Where:
+{noformat}
+src/accounts/userservice/userservice.py:200
+{noformat}
+
+Effort: L, for the whole of H2-01
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-d93e46e7",Medium,pqc,A03,severity-high,queue-2,,,,,In days 30 to 90,2035,9
+16,Task,[A04] RS256 (JWT verification),"From the cryptography assessment, item A04.
+
+Severity: high
+
+Queue: Queue 2
+
+Target: ML-DSA-65 (FIPS 204, RFC 9964)
+
+How to check:
+{noformat}
+curl -fsS <jwks-uri> | jq '[.keys[] | {kid, alg, use}]'
+{noformat}
+
+Done when:
+1. <jwks-uri> is the jwks_uri in the metadata document of the server that signs (/.well-known/openid-configuration or /.well-known/oauth-authorization-server). A framework can publish one by default, so look there before building one
+2. The JWKS serves two kid values during a rehearsed rotation, and the same kid after a restart
+3. No token was signed with the new key until every consuming service had it: the new kid was in the JWKS for longer than any of them keeps its copy
+4. Tokens signed by the new key verify in every consuming service without a deployment
+5. The retired kid is removed after the maximum token lifetime has elapsed
+6. No private signing key or keystore remains in source control
+
+Where:
+{noformat}
+src/accounts/contacts/contacts.py:77
+src/accounts/contacts/contacts.py:112
+src/frontend/frontend.py:629
+src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/JWTVerifierGenerator.java:61
+src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/JWTVerifierGenerator.java:61
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: L, for the whole of H2-01
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-2615344e PQC-3a65334e PQC-46aa97b5 PQC-b41e783c PQC-ca2ef1dd PQC-cea98956 PQC-ec42ef61",Medium,pqc,A04,severity-high,queue-2,,,,,In days 30 to 90,2035,9
+17,Task,[A05] RSA-2048,"From the cryptography assessment, item A05.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: ML-DSA-65 (FIPS 204)
+
+How to check: Regenerate the CBOM after migration and compare it with the baseline (Horizon 3)
+
+Done when:
+1. The regenerated CBOM records the target state for this asset
+2. In production scope the classical algorithm is left only in the places that the target state leaves as they are, or to an outside standard or another party
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/setup.sh:25
+{noformat}
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-8850ed88",Low,pqc,A05,severity-medium,queue-2,,,,,When its milestone is planned,2035,
+18,Task,[A07] bank-of-anthos-cert,"From the cryptography assessment, item A07.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: the provider's to change: it makes and holds this key. Ask when it will offer an ML-DSA (RFC 9881) or composite (RFC 10073) certificate, and choose that when it does
+
+How to check:
+{noformat}
+jq '[.compositions[] | select(.aggregate==""unknown"") | .assemblies[]] | length' bank-of-anthos-cbom.json
+{noformat}
+
+Done when:
+1. The command returns 0 after the re-run, or the Runtime Evidence Report records the algorithm and key size of each asset it still counts. A re-run cannot learn a key that only the running system or a provider holds
+2. Each of the 3 runtime-resolved assets (5 call sites) has its algorithm and key size recorded in the CBOM or in that report
+3. Each resolved asset sits in Queue 1, 2 or 3
+
+Where:
+{noformat}
+src/frontend/k8s/overlays/production/frontend-ingress.yaml:20
+src/frontend/k8s/overlays/production/managed-certificate.yaml:15
+{noformat}
+
+Effort: M, for the whole of H2-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-007f1471 PQC-6bb675a3",Medium,pqc,A07,severity-medium,queue-2,,,,,In days 30 to 90,2035; discovery still open,11
+19,Task,[A08] bank-ssl-certificate,"From the cryptography assessment, item A08.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: the provider's to change: it makes and holds this key. Ask when it will offer an ML-DSA (RFC 9881) or composite (RFC 10073) certificate, and choose that when it does
+
+How to check:
+{noformat}
+jq '[.compositions[] | select(.aggregate==""unknown"") | .assemblies[]] | length' bank-of-anthos-cbom.json
+{noformat}
+
+Done when:
+1. The command returns 0 after the re-run, or the Runtime Evidence Report records the algorithm and key size of each asset it still counts. A re-run cannot learn a key that only the running system or a provider holds
+2. Each of the 3 runtime-resolved assets (5 call sites) has its algorithm and key size recorded in the CBOM or in that report
+3. Each resolved asset sits in Queue 1, 2 or 3
+
+Where:
+{noformat}
+extras/tls-domain-managedcerts/managed-certificates.yaml:16
+extras/tls-domain-managedcerts/managed-certificates.yaml:42
+{noformat}
+
+Effort: M, for the whole of H2-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-6c839fbe PQC-e2190ef9",Medium,pqc,A08,severity-medium,queue-2,,,,,In days 30 to 90,2035; discovery still open,11
+20,Task,[A09] frontend-tls,"From the cryptography assessment, item A09.
+
+Severity: medium
+
+Queue: Queue 2
+
+Target: ML-DSA-65 (FIPS 204, RFC 9881), or composite ML-DSA-65 + ECDSA P-256 (RFC 10073) where dual assurance is required
+
+How to check: Regenerate the CBOM after migration and compare it with the baseline (Horizon 3)
+
+Done when:
+1. The regenerated CBOM records the target state for this asset
+2. In production scope the classical algorithm is left only in the places that the target state leaves as they are, or to an outside standard or another party
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/frontend-ingress.yaml:29
+extras/tls-ip-selfsigned/setup.sh:30
+extras/tls-ip-selfsigned/setup.sh:34
+{noformat}
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-0a18a1c7 PQC-8eb0d334 PQC-99a38441",Low,pqc,A09,severity-medium,queue-2,,,,,When its milestone is planned,2035,
+21,Task,[A10] postgresql://127.0.0.1:5432/accounts-db — loopback sidecar,"From the cryptography assessment, item A10.
+
+Severity: low
+
+Queue: Delegated
+
+Target: verify the TLS posture of the proxy, at runtime and with its supplier
+
+How to check:
+{noformat}
+kubectl get pods -n <ns> -o jsonpath=""{range .items[*]}{.metadata.name}{': '}{.spec['initContainers','containers'][*].image}{'\n'}{end}""
+{noformat}
+
+Done when:
+1. Each sidecar image and version is recorded, also where it is an init container or was added to the pod by an injector
+2. The sidecar's upstream connection negotiates TLS 1.3 with certificate verification, as its log or its configuration dump shows
+3. The proxy supplier's post-quantum statement is logged in the supplier register
+
+Where:
+{noformat}
+extras/cloudsql/kubernetes-manifests/config.yaml:52
+src/components/cloud-sql/accounts-db.yaml:22
+{noformat}
+
+Effort: L, for the whole of H2-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-46cd0419 PQC-85b1f847",Medium,pqc,A10,severity-low,delegated,,,,,In days 30 to 90,not yet known: a check decides,12
+22,Task,[A11] postgresql://127.0.0.1:5432/ledger-db — loopback sidecar,"From the cryptography assessment, item A11.
+
+Severity: low
+
+Queue: Delegated
+
+Target: verify the TLS posture of the proxy, at runtime and with its supplier
+
+How to check:
+{noformat}
+kubectl get pods -n <ns> -o jsonpath=""{range .items[*]}{.metadata.name}{': '}{.spec['initContainers','containers'][*].image}{'\n'}{end}""
+{noformat}
+
+Done when:
+1. Each sidecar image and version is recorded, also where it is an init container or was added to the pod by an injector
+2. The sidecar's upstream connection negotiates TLS 1.3 with certificate verification, as its log or its configuration dump shows
+3. The proxy supplier's post-quantum statement is logged in the supplier register
+
+Where:
+{noformat}
+extras/cloudsql/kubernetes-manifests/config.yaml:65
+src/components/cloud-sql/ledger-db.yaml:22
+{noformat}
+
+Effort: L, for the whole of H2-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-7a14d68d PQC-9fc922d8",Medium,pqc,A11,severity-low,delegated,,,,,In days 30 to 90,not yet known: a check decides,12
+23,Task,[A12] postgresql://127.0.0.1:5432/postgresdb — loopback address,"From the cryptography assessment, item A12.
+
+Severity: low
+
+Queue: Unresolved
+
+Target: confirm on the server what listens at this address; a service on the same host sends nothing over the network
+
+How to check:
+{noformat}
+# As root on the server, or in the pod: the program that listens at the address and port of each connection.
+# In a pod, a line with no program name means that another container of the pod listens there: a sidecar proxy, most often
+ss -ltnp
+{noformat}
+
+Done when:
+1. For each connection, the program that listens at its address and port is recorded
+2. Where that program is the server itself, the record says that nothing crosses the network, and the asset is closed
+3. Where it is a proxy, its own connection negotiates TLS 1.3 with certificate checks, as its log or its configuration shows
+
+Where:
+{noformat}
+src/ledgermonolith/init/ledgermonolith.env:9
+{noformat}
+
+Effort: S, for the whole of H2-05
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-a0df6477",Medium,pqc,A12,severity-low,unresolved,,,,,In days 30 to 90,not yet known: a check decides,13
+24,Task,[A13] postgresql://accounts-db:5432/accounts-db — no TLS parameter,"From the cryptography assessment, item A13.
+
+Read before you start: for H1-06: Remediation Strategy, ""Safe order for a database link""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS with sslmode=verify-full
+
+How to check:
+{noformat}
+git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+{noformat}
+
+Done when:
+1. Each connection the command prints carries TLS with sslmode=verify-full
+2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+3. The server refuses a connection attempted without TLS
+
+Where:
+{noformat}
+kubernetes-manifests/accounts-db.yaml:17
+src/accounts/accounts-db/k8s/base/config.yaml:25
+{noformat}
+
+Effort: L, for the whole of H1-06
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-4702531a PQC-da43ec0e",High,pqc,A13,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,6
+25,Task,[A14] postgresql://accounts-db-pgpool:5432/accounts-db — no TLS parameter,"From the cryptography assessment, item A14.
+
+Read before you start: for H1-06: Remediation Strategy, ""Safe order for a database link""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS with sslmode=verify-full
+
+How to check:
+{noformat}
+git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+{noformat}
+
+Done when:
+1. Each connection the command prints carries TLS with sslmode=verify-full
+2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+3. The server refuses a connection attempted without TLS
+
+Where:
+{noformat}
+extras/postgres-hpa/kubernetes-manifests/config.yaml:55
+extras/postgres-hpa/kubernetes-manifests/config.yaml:67
+{noformat}
+
+Effort: L, for the whole of H1-06
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-473fc413 PQC-98391d20",High,pqc,A14,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,6
+26,Task,[A15] postgresql://ledger-db:5432/postgresdb — no TLS parameter,"From the cryptography assessment, item A15.
+
+Read before you start: for H1-06: Remediation Strategy, ""Safe order for a database link""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS with sslmode=verify-full
+
+How to check:
+{noformat}
+git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+{noformat}
+
+Done when:
+1. Each connection the command prints carries TLS with sslmode=verify-full
+2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+3. The server refuses a connection attempted without TLS
+
+Where:
+{noformat}
+kubernetes-manifests/ledger-db.yaml:21
+src/ledger/ledger-db/k8s/base/config.yaml:25
+{noformat}
+
+Effort: L, for the whole of H1-06
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-cbef5e0d PQC-dc58b1dd",High,pqc,A15,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,6
+27,Task,"[A16] HTTP without TLS (internal load balancer, Service frontend)","From the cryptography assessment, item A16.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: low
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/frontend-service.yaml:31
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-b99270f3",Highest,pqc,A16,severity-low,queue-1,,,,,Within 30 days,1 Jan 2031,3
+28,Task,"[A17] HTTP without TLS (public load balancer, Service frontend)","From the cryptography assessment, item A17.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/asm-multicluster/services-all.yaml:68
+extras/cloudsql/kubernetes-manifests/frontend.yaml:133
+kubernetes-manifests/frontend.yaml:27
+src/frontend/k8s/base/frontend.yaml:134
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-6b4945a9 PQC-7464b13e PQC-b9bfdfe6 PQC-d9b2d3b5",Highest,pqc,A17,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,3
+29,Task,[A18] HTTP without TLS (Ingress default/frontend-global-ingress),"From the cryptography assessment, item A18.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/cloudsql-multicluster/multicluster-ingress.yaml:31
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-866cc33b",Highest,pqc,A18,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,3
+30,Task,[A19] HTTP without TLS (Ingress default/frontend in extras/backup/kubernetes-manifests),"From the cryptography assessment, item A19.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/backup/kubernetes-manifests/ingress.yaml:16
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-2382d69b",Highest,pqc,A19,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,3
+31,Task,[A20] HTTP without TLS (Ingress default/frontend in extras/postgres-hpa/kubernetes-manifests),"From the cryptography assessment, item A20.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/postgres-hpa/kubernetes-manifests/frontend.yaml:168
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-0d4fa467",Highest,pqc,A20,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,3
+32,Task,[A21] HTTP without TLS (Ingress default/frontend in src/frontend/k8s/overlays/production-fwi-ingress),"From the cryptography assessment, item A21.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml:16
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-21912a38",Highest,pqc,A21,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,3
+33,Task,[A22] HTTP without TLS (istio gateway),"From the cryptography assessment, item A22.
+
+Read before you start: for H1-03: Remediation Strategy, ""Safe order for a public address served over HTTP"" and ""Safe order for a Kubernetes Service of type LoadBalancer on port 80""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
+git grep -nE 'protocol:|mode:|httpsRedirect:|credentialName' -- 'extras/istio/frontend-ingress.yaml'
+git grep -niE 'kind: *(MultiCluster)?Ingress|tls:|cert|ssl-?policy|(ssl|https)-redirect|allow-?http|frontend-config' -- 'extras/backup/kubernetes-manifests/ingress.yaml' 'extras/cloudsql-multicluster/multicluster-ingress.yaml' 'extras/postgres-hpa/kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/overlays/production-fwi-ingress/frontend-ingress.yaml'
+curl -sI --max-time 10 http://<host>/ | grep -iE '^(HTTP|location)'
+openssl s_client -connect <host>:443 -tls1_3 </dev/null 2>&1 | grep 'Cipher is'
+{noformat}
+
+Done when:
+1. Each Ingress the command prints has a tls block or a certificate annotation, and each other HTTP listener it prints redirects to HTTPS (an Istio gateway: httpsRedirect: true) or is closed (a Service: no type: LoadBalancer with port 80). A load balancer module it prints has https_redirect = true or http_forward = false beside it: with neither, it still serves HTTP
+2. HTTP on port 80 returns a redirect to HTTPS, or does not answer: while a curl line returns a page, or a redirect to an http:// address, this is not met
+3. The last command prints New, TLSv1.3 and the name of a cipher
+4. The application builds its own addresses and redirects with https, and marks its session cookies Secure (cookies are written at src/frontend/frontend.py:469, src/frontend/frontend.py:532)
+
+Where:
+{noformat}
+extras/istio/frontend-ingress.yaml:26
+{noformat}
+
+Effort: M, for the whole of H1-03
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-1fe0d946",Highest,pqc,A22,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,3
+34,Task,[A23] HTTP without TLS (service to service),"From the cryptography assessment, item A23.
+
+Read before you start: for H1-05: Remediation Strategy, ""Safe order for mutual TLS in a service mesh"" and ""Where a service mesh requires TLS""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: a service mesh is configured for some workloads of this repository (iac/acm-multienv-cicd-anthos-autopilot/overlays/production/namespace.yaml:19; iac/acm-multienv-cicd-anthos-autopilot/overlays/staging/namespace.yaml:19; iac/tf-anthos-gke/asm.tf:18 and 3 more): the files do not show that it encrypts this link, and by default it also accepts plain text. Confirm at runtime that both sides are in the mesh and use mutual TLS, then set STRICT on the receiving services, one at a time. STRICT refuses every caller outside the mesh, load balancers and their health checks included. In the files read, an Ingress or a load balancer calls frontend (A16, A17, A18, A19, A20, A21, A30, A31, A32, A33). Use HTTPS where the mesh does not reach; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java'
+{noformat}
+
+Done when:
+1. No address the command prints sends a request to another service over HTTP. Two kinds are not counted: a cloud metadata server, which answers over HTTP only, and a link between two services of a mesh whose receiving side is set to STRICT
+2. The receiving service refuses a request that comes without TLS
+
+Where:
+{noformat}
+src/frontend/frontend.py:662
+src/frontend/frontend.py:664
+src/frontend/frontend.py:666
+src/frontend/frontend.py:668
+src/frontend/frontend.py:670
+and 2 more in the occurrences CSV
+{noformat}
+
+Effort: M, for the whole of H1-05
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-0dc84122 PQC-36b7e3b2 PQC-609d75a7 PQC-79895134 PQC-90b2c45b PQC-a6ffc90c PQC-c2104625",High,pqc,A23,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,5
+35,Task,[A24] PostgreSQL connection (sslmode=disable),"From the cryptography assessment, item A24.
+
+Read before you start: for H1-06: Remediation Strategy, ""Safe order for a database link""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS with sslmode=verify-full
+
+How to check:
+{noformat}
+git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+{noformat}
+
+Done when:
+1. Each connection the command prints carries TLS with sslmode=verify-full
+2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+3. The server refuses a connection attempted without TLS
+
+Where:
+{noformat}
+extras/postgres-hpa/helm-postgres-ha/values.yaml:65
+{noformat}
+
+Effort: L, for the whole of H1-06
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-608a11cb",High,pqc,A24,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,6
+36,Task,[A25] Google Cloud SQL PostgreSQL instance bank-of-anthos-db made by a script — TLS not enforced (--ssl-mode not set),"From the cryptography assessment, item A25.
+
+Read before you start: for H1-04: Remediation Strategy, ""Safe order for a database link"" and ""Safe order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, run gcloud sql instances patch INSTANCE --ssl-mode=ENCRYPTED_ONLY on each instance the script has made, which refuses a connection without TLS, and write the same flag in the create command of the script: a script run again leaves an instance that exists as it is; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -n -A1 -E '""cloudsql_production""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf'
+git grep -n -A1 -E '""cloudsql_staging""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf'
+git grep -n -F -e 'host' -- 'src/ledgermonolith/init/install-script.sh'
+git grep -nE -A8 'gcloud .*sql instances (create|patch)' -- 'extras/cloudsql/create_cloudsql_instance.sh'
+{noformat}
+
+Done when:
+1. Each setting the command prints requires TLS. A database block it prints with no such setting beside it is still open
+2. Before the change, each client of that server has been shown to use TLS: one that does not stops working
+3. The server refuses a connection attempted without TLS
+4. No access rule the command prints asks for a password with password or md5: each uses scram-sha-256, and each user it covers has signed in since
+
+Where:
+{noformat}
+extras/cloudsql/create_cloudsql_instance.sh:25
+{noformat}
+
+Effort: M, for the whole of H1-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-16842e75",Highest,pqc,A25,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,4
+37,Task,[A26] Google Cloud SQL PostgreSQL module.cloudsql_production — TLS not enforced (ssl_mode not set),"From the cryptography assessment, item A26.
+
+Read before you start: for H1-04: Remediation Strategy, ""Safe order for a database link"" and ""Safe order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -n -A1 -E '""cloudsql_production""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf'
+git grep -n -A1 -E '""cloudsql_staging""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf'
+git grep -n -F -e 'host' -- 'src/ledgermonolith/init/install-script.sh'
+git grep -nE -A8 'gcloud .*sql instances (create|patch)' -- 'extras/cloudsql/create_cloudsql_instance.sh'
+{noformat}
+
+Done when:
+1. Each setting the command prints requires TLS. A database block it prints with no such setting beside it is still open
+2. Before the change, each client of that server has been shown to use TLS: one that does not stops working
+3. The server refuses a connection attempted without TLS
+4. No access rule the command prints asks for a password with password or md5: each uses scram-sha-256, and each user it covers has signed in since
+
+Where:
+{noformat}
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:77
+{noformat}
+
+Effort: M, for the whole of H1-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-6212c4c5",Highest,pqc,A26,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,4
+38,Task,[A27] Google Cloud SQL PostgreSQL module.cloudsql_staging — TLS not enforced (ssl_mode not set),"From the cryptography assessment, item A27.
+
+Read before you start: for H1-04: Remediation Strategy, ""Safe order for a database link"" and ""Safe order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -n -A1 -E '""cloudsql_production""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf'
+git grep -n -A1 -E '""cloudsql_staging""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf'
+git grep -n -F -e 'host' -- 'src/ledgermonolith/init/install-script.sh'
+git grep -nE -A8 'gcloud .*sql instances (create|patch)' -- 'extras/cloudsql/create_cloudsql_instance.sh'
+{noformat}
+
+Done when:
+1. Each setting the command prints requires TLS. A database block it prints with no such setting beside it is still open
+2. Before the change, each client of that server has been shown to use TLS: one that does not stops working
+3. The server refuses a connection attempted without TLS
+4. No access rule the command prints asks for a password with password or md5: each uses scram-sha-256, and each user it covers has signed in since
+
+Where:
+{noformat}
+iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf:77
+{noformat}
+
+Effort: M, for the whole of H1-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-780ded4c",Highest,pqc,A27,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,4
+39,Task,[A28] TLS (load balancer SSL policy bank-of-anthos-ssl-policy),"From the cryptography assessment, item A28.
+
+Read before you start: for H1-07: Remediation Strategy, ""Safe order for raising the minimum TLS version""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:220
+iac/tf-multienv-cicd-anthos-autopilot/env-production.tf:221
+src/frontend/k8s/overlays/production/frontend-config.yaml:19
+{noformat}
+
+Effort: M, for the whole of H1-07
+
+Suggested owner: bank-of-anthos
+
+Also part of: H1-08
+
+Finding ids: PQC-70f55f59 PQC-b3e022c6 PQC-ecf3737b",High,pqc,A28,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,7
+40,Task,[A29] PostgreSQL access rules in src/ledgermonolith/init/install-script.sh,"From the cryptography assessment, item A29.
+
+Read before you start: for H1-04: Remediation Strategy, ""Safe order for a database link"" and ""Safe order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+
+Severity: high
+
+Queue: Queue 1
+
+Target: clients first: TLS with sslmode=verify-full on each of them; when no client connects without TLS any more, make the server refuse such a connection; move the rule's password method to scram-sha-256, in the order the plan gives; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+git grep -n -A1 -E '""cloudsql_production""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-production.tf'
+git grep -n -A1 -E '""cloudsql_staging""|ssl_mode|require_ssl' -- 'iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf'
+git grep -n -F -e 'host' -- 'src/ledgermonolith/init/install-script.sh'
+git grep -nE -A8 'gcloud .*sql instances (create|patch)' -- 'extras/cloudsql/create_cloudsql_instance.sh'
+{noformat}
+
+Done when:
+1. Each setting the command prints requires TLS. A database block it prints with no such setting beside it is still open
+2. Before the change, each client of that server has been shown to use TLS: one that does not stops working
+3. The server refuses a connection attempted without TLS
+4. No access rule the command prints asks for a password with password or md5: each uses scram-sha-256, and each user it covers has signed in since
+
+Where:
+{noformat}
+src/ledgermonolith/init/install-script.sh:57
+{noformat}
+
+Effort: M, for the whole of H1-04
+
+Suggested owner: bank-of-anthos
+
+Finding ids: PQC-95ebd1fd",Highest,pqc,A29,severity-high,queue-1,,,,,Within 30 days,1 Jan 2031,4
+41,Task,[A30] TLS ingress default/frontend-global-ingress,"From the cryptography assessment, item A30.
+
+Read before you start: for H1-07: Remediation Strategy, ""Safe order for raising the minimum TLS version""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+extras/cloudsql-multicluster/multicluster-ingress-https.template:24
+{noformat}
+
+Effort: M, for the whole of H1-07
+
+Suggested owner: bank-of-anthos
+
+Also part of: H1-08
+
+Finding ids: PQC-86993823",High,pqc,A30,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,7
+42,Task,[A31] TLS ingress default/frontend-ingress in extras/tls-domain-managedcerts,"From the cryptography assessment, item A31.
+
+Read before you start: for H1-07: Remediation Strategy, ""Safe order for raising the minimum TLS version""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+extras/tls-domain-managedcerts/managed-certificates.yaml:37
+{noformat}
+
+Effort: M, for the whole of H1-07
+
+Suggested owner: bank-of-anthos
+
+Also part of: H1-08
+
+Finding ids: PQC-69c53ae9",High,pqc,A31,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,7
+43,Task,[A32] TLS ingress default/frontend-ingress in extras/tls-ip-selfsigned,"From the cryptography assessment, item A32.
+
+Read before you start: for H1-07: Remediation Strategy, ""Safe order for raising the minimum TLS version""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+extras/tls-ip-selfsigned/frontend-ingress.yaml:20
+{noformat}
+
+Effort: M, for the whole of H1-07
+
+Suggested owner: bank-of-anthos
+
+Also part of: H1-08
+
+Finding ids: PQC-d32046b5",High,pqc,A32,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,7
+44,Task,[A33] TLS ingress default/frontend-ingress in src/frontend/k8s/overlays/production,"From the cryptography assessment, item A33.
+
+Read before you start: for H1-07: Remediation Strategy, ""Safe order for raising the minimum TLS version""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+
+Severity: medium
+
+Queue: Queue 1
+
+Target: a minimum of TLS 1.2 in A28, the TLS policy it serves under; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+How to check:
+{noformat}
+for v in tls1 tls1_1; do openssl s_client -connect <host>:<port> -$v -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | grep 'Cipher is'; done
+{noformat}
+
+Done when:
+1. First run against a server known to accept TLS 1.0, the command names a cipher: this shows that the client itself can offer the old versions, which OpenSSL 3 does not do without @SECLEVEL=0
+2. On every listener the command prints Cipher is (NONE) for both versions
+3. Each policy declares TLS 1.2 or later as its minimum
+
+Where:
+{noformat}
+src/frontend/k8s/overlays/production/frontend-ingress.yaml:15
+{noformat}
+
+Effort: M, for the whole of H1-07
+
+Suggested owner: bank-of-anthos
+
+Also part of: H1-08
+
+Finding ids: PQC-cc72303d",High,pqc,A33,severity-medium,queue-1,,,,,Within 30 days,1 Jan 2031,7
+45,Task,[A34] jwt-key/jwtRS256.key (RSA-4096),"From the cryptography assessment, item A34.
+
+Read before you start: for H1-01: Remediation Strategy, ""Safe order for a key that signs or checks tokens""
+
+Severity: high
+
+Queue: Queue 2
+
+Target: a rotation seam first (kid / JWKS or a KMS key reference), then ML-DSA-65 (FIPS 204, RFC 9964)
+
+How to check:
+{noformat}
+git grep -lE 'BEGIN ([A-Z]+ )?PRIVATE KEY|LS0tLS1CRUdJTi(BQUklW|BSU0EgUFJJ|BFQyBQUk|BPUEVOU1|BFTkNSWV|BEU0EgUFJJ)|PuTTY-User-Key-File|UFJJVkFURSBLRV|BSSVZBVEUgS0VZ|QUklWQVRFIEtFW' -- 'extras/cloudsql/kubernetes-manifests/jwt-secret.yaml' 'extras/jwt/jwt-secret.yaml' 'iac/acm-multienv-cicd-anthos-autopilot/base/jwt-secret.yaml'
+{noformat}
+
+Done when:
+1. The command prints nothing: no tracked file it names holds a private key any longer
+2. A token or certificate made with the old key is refused
+3. Each replacement key was created after the old one was treated as exposed, and is loaded from a secret manager
+4. The retired public keys are absent from every JWKS and trust store
+5. No place still applies, copies or names the removed file. At the assessed commit these did: Makefile:52, README.md:82, extras/asm-multicluster/README.md:75, extras/asm-multicluster/README.md:86, extras/tls-ip-selfsigned/setup.sh:37, iac/acm-multienv-cicd-anthos-autopilot/base/kustomization.yaml:19, src/ledgermonolith/README.md:212, src/ledgermonolith/init/install-script.sh:145, src/ledgermonolith/scripts/build-artifacts.sh:53
+6. The commands that take the file from another address are changed at that address, because removing this copy does not change them: iac/tf-anthos-gke/boa.tf:24, iac/tf-anthos-gke/boa.tf:25
+
+Where:
+{noformat}
+Makefile:52
+extras/cloudsql/kubernetes-manifests/balance-reader.yaml:107
+extras/cloudsql/kubernetes-manifests/config.yaml:21
+extras/cloudsql/kubernetes-manifests/contacts.yaml:85
+extras/cloudsql/kubernetes-manifests/frontend.yaml:117
+and 46 more in the occurrences CSV
+{noformat}
+
+Effort: L, for the whole of H1-01
+
+Suggested owner: bank-of-anthos
+
+Also part of: H2-01
+
+Finding ids: PQC-00ac6b0b PQC-022d710a PQC-03cb0e78 PQC-049d05db PQC-0c46cff2 PQC-0d503160 PQC-10346ddf PQC-110a8465 PQC-12a62b42 PQC-1425c532 PQC-1502e5e4 PQC-157d2602 PQC-2268cca4 PQC-2f6b84f6 PQC-3a3d4b63 PQC-3e923108 PQC-55ef6598 PQC-653f38ba PQC-6636906f PQC-685f9506 and 31 more in the backlog CSV",Highest,pqc,A34,severity-high,queue-2,,,,,Within 30 days,Immediate (Horizon 1); PQC by 2035,1

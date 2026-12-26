@@ -1,0 +1,30 @@
+SCHEMA VALIDATION REPORT
+
+File checked      bank-of-anthos-cbom.json
+SHA-256           1f9cb67c24c3a80cd45825f1d0f0b08956dfeac34d37f5b5a53f364588fdf5ed
+Serial number     urn:uuid:47d1a99b-20e6-5f62-9f10-cc5328e5e63b
+Specification     CycloneDX 1.6, the published JSON schema (bom-1.6.schema.json)
+Result            PASS: 0 errors
+
+What was read     49 components, 50 dependency entries
+
+Checks made
+  Schema            0 errors   The file follows the CycloneDX 1.6 JSON schema, with the formats below enforced.
+  References        0 errors   Every reference inside the file points at an entry that exists, and no identifier is
+                               used twice.
+  Links             0 errors   49 links to the inventories of the single repositories: each resolves.
+  Completeness      0 errors   Every entry of those inventories (1 repository) is in this file.
+  Repeatable form   0 errors   The file is in one fixed order, so the same commits, rules and recorded verdicts give the
+                               same bytes.
+  Hygiene           0 errors   No key material, credential or secret value was found in the file.
+
+Formats enforced  date date-time email hostname idn-email idn-hostname ipv4 ipv6 iri iri-reference json-pointer regex relative-json-pointer time uri uri-reference uri-template
+
+The inventories of the single repositories were checked in the same way. They are not separate files in this pack:
+their content is in the file named above.
+
+To repeat the schema check, give bank-of-anthos-cbom.json to any validator that supports CycloneDX 1.6 JSON, and
+compare the file's SHA-256 with the one above. The other checks are the assessor's own.
+
+What this does not say: a valid file is well formed. Validation does not show that the inventory is complete or that
+a finding is correct. What was not read is listed in the Blast-Radius Report under blind spots.

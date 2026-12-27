@@ -1195,7 +1195,7 @@ Severity: medium
 
 Queue: Queue 1
 
-Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, run gcloud sql instances patch INSTANCE --ssl-mode=ENCRYPTED_ONLY on each instance the script has made, which refuses a connection without TLS, and write the same flag in the create command of the script: a script run again leaves an instance that exists as it is; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, run gcloud sql instances patch INSTANCE --ssl-mode=ENCRYPTED_ONLY on each instance the script has made, which refuses a connection without TLS, and write the same flag in the create command of the script: a script run again leaves an instance that exists as it is; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
 How to check:
 {noformat}
@@ -1229,7 +1229,7 @@ Severity: medium
 
 Queue: Queue 1
 
-Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
 How to check:
 {noformat}
@@ -1263,7 +1263,7 @@ Severity: medium
 
 Queue: Queue 1
 
-Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
 How to check:
 {noformat}

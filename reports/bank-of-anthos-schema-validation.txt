@@ -1,8 +1,8 @@
 SCHEMA VALIDATION REPORT
 
 File checked      bank-of-anthos-cbom.json
-SHA-256           47e977907aed8a569ebd7dfcf9c349e554840b58039eba8eef84992168821fed
-Serial number     urn:uuid:d7e64b7e-cd97-5983-91e3-291362d48d7b
+SHA-256           76071e1f238df3c8c654c90ddb89a6def80601c70c0d06e150f6de1d85c9e5c0
+Serial number     urn:uuid:97d85070-9d3f-5bba-aaca-e0dfbcbe333b
 Specification     CycloneDX 1.6, the published JSON schema (bom-1.6.schema.json)
 Result            PASS: 0 errors
 

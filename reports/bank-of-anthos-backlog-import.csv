@@ -191,7 +191,7 @@ Target: use HTTPS on both sides of the link. Where both ends run in one service 
 
 How to check:
 {noformat}
-git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java'
+git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
@@ -228,13 +228,13 @@ Target: TLS with sslmode=verify-full
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
-git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
-git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
 1. Each connection the command prints carries TLS with sslmode=verify-full
-2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+2. Connections the program opens from other settings, or from rows of a table, carry the setting that their own database needs: the command finds only the addresses written in a file
 3. The server refuses a connection attempted without TLS: try one from a client set to use none. For PostgreSQL the commands are in the runtime verification playbook
 
 Where:
@@ -787,13 +787,13 @@ Target: TLS with sslmode=verify-full
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
-git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
-git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
 1. Each connection the command prints carries TLS with sslmode=verify-full
-2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+2. Connections the program opens from other settings, or from rows of a table, carry the setting that their own database needs: the command finds only the addresses written in a file
 3. The server refuses a connection attempted without TLS: try one from a client set to use none. For PostgreSQL the commands are in the runtime verification playbook
 
 Where:
@@ -820,13 +820,13 @@ Target: TLS with sslmode=verify-full
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
-git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
-git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
 1. Each connection the command prints carries TLS with sslmode=verify-full
-2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+2. Connections the program opens from other settings, or from rows of a table, carry the setting that their own database needs: the command finds only the addresses written in a file
 3. The server refuses a connection attempted without TLS: try one from a client set to use none. For PostgreSQL the commands are in the runtime verification playbook
 
 Where:
@@ -853,13 +853,13 @@ Target: TLS with sslmode=verify-full
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
-git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
-git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
 1. Each connection the command prints carries TLS with sslmode=verify-full
-2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+2. Connections the program opens from other settings, or from rows of a table, carry the setting that their own database needs: the command finds only the addresses written in a file
 3. The server refuses a connection attempted without TLS: try one from a client set to use none. For PostgreSQL the commands are in the runtime verification playbook
 
 Where:
@@ -1133,7 +1133,7 @@ Target: a service mesh is configured for some workloads of this repository (iac/
 
 How to check:
 {noformat}
-git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java'
+git grep -n -F -e 'http://' --and --not -e '://www.apache.org/licenses/' -- 'src/frontend/frontend.py' 'src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/LedgerWriterController.java' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
@@ -1168,13 +1168,13 @@ Target: TLS with sslmode=verify-full
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
-git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml'
-git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml'
+git grep -n -F -e 'jdbc:postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/ledger-db.yaml' 'src/ledger/ledger-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
+git grep -n -F -e 'postgresql://' -- 'extras/postgres-hpa/kubernetes-manifests/config.yaml' 'kubernetes-manifests/accounts-db.yaml' 'src/accounts/accounts-db/k8s/base/config.yaml' | LC_ALL=C sed -E 's#(://[^ "":@/]*:)[^ ""]*@#\1...@#g; s#(password=)[^ ""&;]*#\1...#gI'
 {noformat}
 
 Done when:
 1. Each connection the command prints carries TLS with sslmode=verify-full
-2. Connections the program opens from other settings, or from rows of a table, carry the same setting: the command finds only the addresses written in a file
+2. Connections the program opens from other settings, or from rows of a table, carry the setting that their own database needs: the command finds only the addresses written in a file
 3. The server refuses a connection attempted without TLS: try one from a client set to use none. For PostgreSQL the commands are in the runtime verification playbook
 
 Where:

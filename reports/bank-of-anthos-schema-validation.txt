@@ -1,8 +1,8 @@
 SCHEMA VALIDATION REPORT
 
 File checked      bank-of-anthos-cbom.json
-SHA-256           76071e1f238df3c8c654c90ddb89a6def80601c70c0d06e150f6de1d85c9e5c0
-Serial number     urn:uuid:97d85070-9d3f-5bba-aaca-e0dfbcbe333b
+SHA-256           f66cee66bfc339333785c5306dce5b006d7e15c9b1be5d68de3e2c1b1b3dd280
+Serial number     urn:uuid:120d1b95-6dbf-5d8d-87df-e2aa8b637f39
 Specification     CycloneDX 1.6, the published JSON schema (bom-1.6.schema.json)
 Result            PASS: 0 errors
 
@@ -14,8 +14,8 @@ Checks made
                                used twice.
   Links             0 errors   49 links to the inventories of the single repositories: each resolves.
   Completeness      0 errors   Every entry of those inventories (1 repository) is in this file.
-  Repeatable form   0 errors   The file is in one fixed order, so the same commits, rules and recorded verdicts give the
-                               same bytes.
+  Repeatable form   0 errors   The file is in one fixed order, so the same commits, settings, rules, recorded verdicts
+                               and version of our tools give the same bytes.
   Hygiene           0 errors   No key material, credential or secret value was found in the file.
 
 Formats enforced  date date-time email hostname idn-email idn-hostname ipv4 ipv6 iri iri-reference json-pointer regex relative-json-pointer time uri uri-reference uri-template

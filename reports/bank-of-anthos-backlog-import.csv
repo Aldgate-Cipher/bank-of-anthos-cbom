@@ -108,6 +108,8 @@ Queue: Queue 1
 
 Target: HTTPS with TLS 1.3 and hybrid X25519MLKEM768 (RFC 10024)
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
@@ -142,13 +144,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-0d4fa467 PQC-1fe0d946 PQC-21912a38 PQC-2382d69b PQC-6b4945a9 PQC-7464b13e PQC-866cc33b PQC-b99270f3 PQC-b9bfdfe6 PQC-d9b2d3b5",Highest,pqc,H1-03,severity-high,queue-1,,,,,Within 30 days,Now,
 4,Epic,"[H1-04] Move the clients to TLS, then require it wherever a setting accepts connections without it","From the cryptography assessment, item H1-04.
 
-Read before you start: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+Read before you start: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and the provider's settings under ""Change"" of the same action
 
 Severity: high
 
 Queue: Queue 1
 
 Target: a connection without TLS is refused
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -181,13 +185,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-16842e75 PQC-6212c4c5 PQC-780ded4c PQC-95ebd1fd",Highest,pqc,H1-04,severity-high,queue-1,,,,,Within 30 days,Now,
 5,Epic,"[H1-05] Encrypt the calls between services: whoever is on the network path reads what each one carries, a password or token included where there is one","From the cryptography assessment, item H1-05.
 
-Read before you start: Remediation Strategy, ""Order for mutual TLS in a service mesh"" and ""Where a service mesh requires TLS""
+Read before you start: Remediation Strategy, ""Order for mutual TLS in a service mesh"" and the service mesh's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: use HTTPS on both sides of the link. Where both ends run in one service mesh, mutual TLS in STRICT mode does it too; for a far end outside it, only HTTPS does
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -225,6 +231,8 @@ Queue: Queue 1
 
 Target: TLS with sslmode=verify-full
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
@@ -256,13 +264,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-4702531a PQC-473fc413 PQC-608a11cb PQC-98391d20 PQC-cbef5e0d PQC-da43ec0e PQC-dc58b1dd",High,pqc,H1-06,severity-medium,queue-1,,,,,Within 30 days,Now,
 7,Epic,"[H1-07] Raise the minimum TLS version: disable TLS 1.0 and TLS 1.1 on these policies; attach an SSL policy to the 3 Ingresses that have none, because Google Cloud's default there accepts TLS 1.0. A33 takes its minimum from A28: raise it...","From the cryptography assessment, item H1-07.
 
-Read before you start: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""
+Read before you start: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: first a minimum of TLS 1.2, then TLS 1.3 with hybrid X25519MLKEM768
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -296,7 +306,7 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-69c53ae9 PQC-70f55f59 PQC-86993823 PQC-b3e022c6 PQC-cc72303d PQC-d32046b5 PQC-ecf3737b",High,pqc,H1-07,severity-medium,queue-1,,,,,Within 30 days,Now,
 8,Epic,[H1-08] Confirm that these inbound listeners use the hybrid key exchange their provider now has on by default,"From the cryptography assessment, item H1-08.
 
-Read before you start: Remediation Strategy, ""What the provider has on by default""
+Read before you start: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
@@ -374,7 +384,7 @@ Target: a listed cryptographic pattern on an added line is reported in review, b
 
 How to check:
 {noformat}
-python3 ci-drift-gate/pqc_pr_guard.py --base origin/main --head HEAD --rules ci-drift-gate/pqc-pr-guard.yaml --policy ci-drift-gate/policy.json
+python3 ci-drift-gate/drift_gate.py --base origin/main --head HEAD --rules ci-drift-gate/drift-gate-rules.yaml --policy ci-drift-gate/policy.json
 {noformat}
 
 Done when:
@@ -784,6 +794,8 @@ Queue: Queue 1
 
 Target: TLS with sslmode=verify-full
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
@@ -816,6 +828,8 @@ Severity: medium
 Queue: Queue 1
 
 Target: TLS with sslmode=verify-full
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -850,6 +864,8 @@ Queue: Queue 1
 
 Target: TLS with sslmode=verify-full
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
@@ -882,6 +898,8 @@ Severity: low
 Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -917,6 +935,8 @@ Severity: high
 Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -956,6 +976,8 @@ Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
@@ -990,6 +1012,8 @@ Severity: high
 Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1026,6 +1050,8 @@ Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
@@ -1060,6 +1086,8 @@ Severity: medium
 Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1096,6 +1124,8 @@ Queue: Queue 1
 
 Target: encrypt the link with TLS 1.3, then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -nE 'kind: *Service|type:|port:|name:|proxy_redirect' -- 'extras/asm-multicluster/services-all.yaml' 'extras/cloudsql/kubernetes-manifests/frontend.yaml' 'extras/tls-ip-selfsigned/frontend-service.yaml' 'kubernetes-manifests/frontend.yaml' 'src/frontend/k8s/base/frontend.yaml'
@@ -1123,13 +1153,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-1fe0d946",Highest,pqc,A22,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,3
 34,Task,[A23] HTTP without TLS (service to service),"From the cryptography assessment, item A23.
 
-Read before you start: for H1-05: Remediation Strategy, ""Order for mutual TLS in a service mesh"" and ""Where a service mesh requires TLS""
+Read before you start: for H1-05: Remediation Strategy, ""Order for mutual TLS in a service mesh"" and the service mesh's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a service mesh is configured for some workloads of this repository (iac/acm-multienv-cicd-anthos-autopilot/overlays/production/namespace.yaml:19; iac/acm-multienv-cicd-anthos-autopilot/overlays/staging/namespace.yaml:19; iac/tf-anthos-gke/asm.tf:18 and 3 more): the files do not show that it encrypts this link, and by default it also accepts plain text. Confirm at runtime that both sides are in the mesh and use mutual TLS, then set STRICT on the receiving services, one at a time. STRICT refuses every caller outside the mesh, load balancers and their health checks included. In the files read, an Ingress or a load balancer calls frontend (A16, A17, A18, A19, A20, A21, A30, A31, A32, A33). Use HTTPS where the mesh does not reach; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1165,6 +1197,8 @@ Queue: Queue 1
 
 Target: TLS with sslmode=verify-full
 
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
+
 How to check:
 {noformat}
 git grep -n -A1 -F -e 'SSLMODE' -- 'extras/postgres-hpa/helm-postgres-ha/values.yaml'
@@ -1189,13 +1223,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-608a11cb",High,pqc,A24,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,6
 36,Task,[A25] Google Cloud SQL PostgreSQL instance bank-of-anthos-db made by a script — TLS not enforced (--ssl-mode not set),"From the cryptography assessment, item A25.
 
-Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, run gcloud sql instances patch INSTANCE --ssl-mode=ENCRYPTED_ONLY on each instance the script has made, which refuses a connection without TLS, and write the same flag in the create command of the script: a script run again leaves an instance that exists as it is; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1223,13 +1259,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-16842e75",Highest,pqc,A25,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,4
 37,Task,[A26] Google Cloud SQL PostgreSQL module.cloudsql_production — TLS not enforced (ssl_mode not set),"From the cryptography assessment, item A26.
 
-Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1257,13 +1295,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-6212c4c5",Highest,pqc,A26,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,4
 38,Task,[A27] Google Cloud SQL PostgreSQL module.cloudsql_staging — TLS not enforced (ssl_mode not set),"From the cryptography assessment, item A27.
 
-Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: clients first: a client that connects directly uses sslmode=verify-ca with the instance's own CA, or verify-full with a shared or customer-managed CA and the instance's DNS name; a library that always checks the host name, as node-postgres does, needs that second form unless the instance uses Private Service Connect; leave clients that connect through the Cloud SQL Auth Proxy as they are: the proxy encrypts its own link to the instance and checks the server, and the hop from the application to the proxy is local, has no TLS and fails a certificate check; when no client connects without TLS any more, set ssl_mode = ""ENCRYPTED_ONLY"" in the instance's ip_configuration, which refuses a connection without TLS; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1291,13 +1331,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-780ded4c",Highest,pqc,A27,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,4
 39,Task,[A28] TLS (load balancer SSL policy bank-of-anthos-ssl-policy),"From the cryptography assessment, item A28.
 
-Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action; for H1-08: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a minimum of TLS 1.2 first; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1328,13 +1370,15 @@ Also part of: H1-08
 Finding ids: PQC-70f55f59 PQC-b3e022c6 PQC-ecf3737b",High,pqc,A28,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,7
 40,Task,[A29] PostgreSQL access rules in src/ledgermonolith/init/install-script.sh,"From the cryptography assessment, item A29.
 
-Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and ""Where the provider requires TLS""
+Read before you start: for H1-04: Remediation Strategy, ""Order for a database link"" and ""Order for a PostgreSQL access rule that uses the password or md5 method"" and the provider's settings under ""Change"" of the same action
 
 Severity: high
 
 Queue: Queue 1
 
 Target: clients first: TLS with sslmode=verify-full on each of them; when no client connects without TLS any more, make the server refuse such a connection; move the rule's password method to scram-sha-256, in the order the plan gives; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1362,13 +1406,15 @@ Suggested owner: bank-of-anthos
 Finding ids: PQC-95ebd1fd",Highest,pqc,A29,severity-high,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,4
 41,Task,[A30] TLS ingress default/frontend-global-ingress,"From the cryptography assessment, item A30.
 
-Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action; for H1-08: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a minimum of TLS 1.2 first; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1397,13 +1443,15 @@ Also part of: H1-08
 Finding ids: PQC-86993823",High,pqc,A30,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,7
 42,Task,[A31] TLS ingress default/frontend-ingress in extras/tls-domain-managedcerts,"From the cryptography assessment, item A31.
 
-Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action; for H1-08: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a minimum of TLS 1.2 first; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1432,13 +1480,15 @@ Also part of: H1-08
 Finding ids: PQC-69c53ae9",High,pqc,A31,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,7
 43,Task,[A32] TLS ingress default/frontend-ingress in extras/tls-ip-selfsigned,"From the cryptography assessment, item A32.
 
-Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action; for H1-08: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a minimum of TLS 1.2 first; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}
@@ -1467,13 +1517,15 @@ Also part of: H1-08
 Finding ids: PQC-d32046b5",High,pqc,A32,severity-medium,queue-1,,,,,Within 30 days,Open today: Horizon 1; PQC by 1 Jan 2031,7
 44,Task,[A33] TLS ingress default/frontend-ingress in src/frontend/k8s/overlays/production,"From the cryptography assessment, item A33.
 
-Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and ""Where the provider sets this""; for H1-08: Remediation Strategy, ""What the provider has on by default""
+Read before you start: for H1-07: Remediation Strategy, ""Order for raising the minimum TLS version"" and the provider's settings under ""Change"" of the same action; for H1-08: Remediation Strategy, the provider's settings under ""Change"" of the same action
 
 Severity: medium
 
 Queue: Queue 1
 
 Target: a minimum of TLS 1.2 in A28, the TLS policy it serves under; then TLS 1.3 with hybrid X25519MLKEM768 (RFC 10024)
+
+Before you paste a result here: the command prints lines of your own files, with a password, token or key if one is written there.
 
 How to check:
 {noformat}

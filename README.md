@@ -27,7 +27,7 @@ vulnerability disclosure: `bank-of-anthos` is a demonstration application.
 |---|---|
 | [`bank-of-anthos-cbom.json`](bank-of-anthos-cbom.json) | The CycloneDX 1.6 CBOM (186 KB) |
 | [`reports/bank-of-anthos-blast-radius-report.pdf`](reports/bank-of-anthos-blast-radius-report.pdf) | Cryptographic Blast-Radius Report (22 pages): where cryptography is shared, what one change reaches, and the reason recorded for each verdict |
-| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (32 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
+| [`reports/bank-of-anthos-remediation-strategy.pdf`](reports/bank-of-anthos-remediation-strategy.pdf) | PQC Remediation Strategy & Migration Roadmap (35 pages): the queues, the sequenced roadmap, the System Disposition Register and the supplier annex |
 | [`reports/bank-of-anthos-executive-brief.pdf`](reports/bank-of-anthos-executive-brief.pdf) | PQC Executive Brief (2 pages): the post-quantum position, the first 90 days and the decisions for the system owner |
 | [`reports/bank-of-anthos-attestation.pdf`](reports/bank-of-anthos-attestation.pdf) | Assessment Attestation (2 pages): scope, provenance, coverage and handling of source code, with the SHA-256 of each deliverable |
 | [`reports/bank-of-anthos-backlog.csv`](reports/bank-of-anthos-backlog.csv) | The remediation backlog: one row per action and per asset, with its verification command and acceptance criteria |
@@ -45,16 +45,16 @@ produced for client engagements and are not part of this public reference set. T
 byte-identical to the downloads on the Sample Audit page:
 
 ```
-f66cee66bfc339333785c5306dce5b006d7e15c9b1be5d68de3e2c1b1b3dd280  bank-of-anthos-cbom.json
-16608a439f900319eb18e6c2b213cc854acb6e61a9d249957630aeaae5715f80  reports/bank-of-anthos-attestation.pdf
-cf381546d290e823641deb88d9cef4c31edb201421ac1bbb4049406634fae616  reports/bank-of-anthos-backlog-import-azure-devops.csv
-6b0e20d35648e67ec0cfef7f3a5e25773a7f9cb75a26893d8e0b583d79c22a1c  reports/bank-of-anthos-backlog-import.csv
-9265b3725e64536ff3e11ec1ccdd595e11cfff61c6ddf5987ec1ae27764bb2e8  reports/bank-of-anthos-backlog.csv
-f931c5efba895ca602bc3a3bae2109563d16c72a41d57aef551621b9d68d842d  reports/bank-of-anthos-blast-radius-report.pdf
-96eac8b36922796e0efb6bde93a697743f13afcd0c952449039a80403a90bdcf  reports/bank-of-anthos-executive-brief.pdf
+c64ae8e1dd6a759c532b893ee228abbc582f9911b8ad5abe1651674ce29e5c8f  bank-of-anthos-cbom.json
+50fbdeb6f5d9602e5367897db8c01a5dd8ef31dd16813bd0e632949dd31d4c87  reports/bank-of-anthos-attestation.pdf
+154d01479aae884aa8c95d956f074ba410c6059fef2a2a82140a7390e8402cdc  reports/bank-of-anthos-backlog-import-azure-devops.csv
+2a2da3b24ecc789cfcab727d0e212b97954131a2ad0750798c356200e3224505  reports/bank-of-anthos-backlog-import.csv
+dd49a725d35eaf5a71b362f2b4007c0c9770b11033e9fc460b53780378c585f2  reports/bank-of-anthos-backlog.csv
+af1bfc2b00ad50bcf68fe7153e58bd075f26d874c073882523e154d3fd625f8b  reports/bank-of-anthos-blast-radius-report.pdf
+8456d48eb5c819fdbb31bc4eac1954bc3bd1394fa7b0623895fafb05828c4157  reports/bank-of-anthos-executive-brief.pdf
 4e72861f083067a36a37113ce10afb45d0b84aa312e77cec981c021dc848b911  reports/bank-of-anthos-occurrences.csv
-348383629e877e298e9731b0c0505d580b612b0bb79830d3bcb01003f195d519  reports/bank-of-anthos-remediation-strategy.pdf
-16dfb978541591cdd90e4782837b9d3f725502a42bb81f5cd2800514bd8619d8  reports/bank-of-anthos-schema-validation.txt
+c5ce63938080e13ebf804c7a07a05f8eb0540690f01aaa0f6e756c49cdca364d  reports/bank-of-anthos-remediation-strategy.pdf
+69a0ff78dc71143bb6c283c7feb0d02c0007a2be2f47782494b28aa3d2fc1869  reports/bank-of-anthos-schema-validation.txt
 ```
 
 ## Key metrics
